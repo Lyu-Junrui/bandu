@@ -1,0 +1,26 @@
+{
+  "name": "bandu-desktop",
+  "productName": "伴读",
+  "version": "0.1.0",
+  "private": true,
+  "description": "伴读 Electron 桌面阅读器",
+  "main": "build/main.cjs",
+  "scripts": {
+    "build": "esbuild src/main/index.cjs --bundle --platform=node --external:electron --outfile=build/main.cjs && esbuild src/renderer/reader-agent.js --bundle --platform=browser --outfile=build/reader-agent.js",
+    "start": "pnpm run build && electron .",
+    "package:win": "pnpm run build && electron-packager . Bandu --platform=win32 --arch=x64 --out=dist --overwrite --prune=false --asar --ignore=\"^/(node_modules|dist|pnpm-lock.yaml|pnpm-workspace.yaml)(/|$)\" --icon=assets/bandu.ico"
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "1.6.1",
+    "@earendil-works/pi-ai": "1.6.1",
+    "@xmldom/xmldom": "0.9.12",
+    "dompurify": "3.5.0",
+    "marked": "18.3.0",
+    "yauzl": "3.4.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "electron": "45.5.0",
+    "esbuild": "0.28.1"
+  }
+}

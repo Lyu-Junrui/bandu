@@ -16,6 +16,57 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
+import cn.aibandu.ai.AiEngine
+import cn.aibandu.ai.AiSettingsPage
+import cn.aibandu.ai.AiTasks
+import cn.aibandu.ai.BookOverview
+import cn.aibandu.ai.CancelToken
+import cn.aibandu.ai.KnowledgeViews
+import cn.aibandu.ai.Provider
+import cn.aibandu.ai.ProviderSettings
+import cn.aibandu.ai.Rules
+import cn.aibandu.ai.TokenBudget
+import cn.aibandu.content.BookIndex
+import cn.aibandu.content.Epub
+import cn.aibandu.data.DataBackup
+import cn.aibandu.data.KeyVault
+import cn.aibandu.data.Store
+import cn.aibandu.data.json
+import cn.aibandu.data.obj
+import cn.aibandu.data.objects
+import cn.aibandu.discussion.ChatWelcomeView
+import cn.aibandu.discussion.ConversationHistoryDrawer
+import cn.aibandu.discussion.DiscussionChrome
+import cn.aibandu.discussion.LiveAnswer
+import cn.aibandu.discussion.SelectionDiscussion
+import cn.aibandu.discussion.SelectionDiscussionViews
+import cn.aibandu.library.BookCoverView
+import cn.aibandu.library.LibraryState
+import cn.aibandu.library.LibraryView
+import cn.aibandu.mcp.BanduMcpSettings
+import cn.aibandu.notes.NoteContent
+import cn.aibandu.notes.NoteEditorPage
+import cn.aibandu.notes.NoteFormatting
+import cn.aibandu.notes.NoteTitles
+import cn.aibandu.notes.NotesPage
+import cn.aibandu.reader.ChapterSheet
+import cn.aibandu.reader.FullTextSearchSheet
+import cn.aibandu.reader.ReaderChrome
+import cn.aibandu.reader.ReaderView
+import cn.aibandu.reader.ReadingPreferences
+import cn.aibandu.reader.ReadingSettingsDialog
+import cn.aibandu.reader.SearchSession
+import cn.aibandu.speech.SpeechFloat
+import cn.aibandu.speech.SpeechUi
+import cn.aibandu.text.AnswerText
+import cn.aibandu.text.CitationMovementMethod
+import cn.aibandu.text.CitationUnderline
+import cn.aibandu.ui.Action
+import cn.aibandu.ui.AppSheet
+import cn.aibandu.ui.SheetAction
+import cn.aibandu.ui.SheetPresentation
+import cn.aibandu.ui.UiKit
+import cn.aibandu.ui.startupView
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -96,7 +147,6 @@ class MainActivity: Activity() {
     private var shelfFilter="全部"
     private val libraryState=LibraryState()
     private var mcpSettingsPage: BanduMcpSettings?=null
-    private val mcpCertificateRequest=15
     private val mcpNotificationRequest=16
     private val refresh=object: Runnable { override fun run() {
         if(screen=="knowledge")refreshOverview()
@@ -134,40 +184,7 @@ class MainActivity: Activity() {
     private fun showStartup() {
         screen="startup"
         configureReadingWindow(null)
-        val page=LinearLayout(this).apply {
-            orientation=LinearLayout.VERTICAL;gravity=Gravity.CENTER
-            setBackgroundColor(UiKit.BACKGROUND);setPadding(dp(28),dp(24),dp(28),dp(24))
-            fitsSystemWindows=true
-        }
-        val brand=LinearLayout(this).apply {
-            orientation=LinearLayout.VERTICAL
-            gravity=Gravity.CENTER_HORIZONTAL
-        }
-        val brandTypeface=android.graphics.Typeface.createFromAsset(assets,"fonts/NotoSerifSC-Regular.otf")
-        brand.addView(ImageView(this).apply {
-            setImageResource(R.drawable.logo_mark)
-            scaleType=ImageView.ScaleType.FIT_CENTER
-            importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        },LinearLayout.LayoutParams(dp(92),dp(92)))
-        brand.addView(ui.text(getString(R.string.app_name),36f,UiKit.GREEN).apply {
-            letterSpacing=.12f;gravity=Gravity.CENTER
-            typeface=android.graphics.Typeface.create(brandTypeface,android.graphics.Typeface.BOLD)
-            includeFontPadding=false;setPadding(0,0,0,0);setLineSpacing(0f,1f)
-        },LinearLayout.LayoutParams(-1,-2).apply{topMargin=dp(22)})
-        brand.addView(ui.text(getString(R.string.brand_tagline),14f,UiKit.MUTED).apply {
-            letterSpacing=.04f;gravity=Gravity.CENTER
-            typeface=brandTypeface
-            includeFontPadding=false;setPadding(0,0,0,0);setLineSpacing(0f,1.15f)
-        },LinearLayout.LayoutParams(-1,-2).apply{topMargin=dp(12)})
-        val content=LinearLayout(this).apply {
-            orientation=LinearLayout.VERTICAL
-            // Share spare height around the brand so short screens can still scroll naturally.
-            addView(View(this@MainActivity),LinearLayout.LayoutParams(-1,0,.4f))
-            addView(brand,LinearLayout.LayoutParams(-1,-2))
-            addView(View(this@MainActivity),LinearLayout.LayoutParams(-1,0,.6f))
-        }
-        val scroll=ScrollView(this).apply{isFillViewport=true;defaultFocusHighlightEnabled=false;addView(content)}
-        page.addView(scroll,LinearLayout.LayoutParams(-1,-1))
+        val page=startupView(this,ui)
         setContentView(page)
         // Start the short brand moment after layout; recreation and return from background skip it.
         page.post {handler.postDelayed({if(!isFinishing && !isDestroyed && screen=="startup")shelf()},1000)}
@@ -503,7 +520,7 @@ class MainActivity: Activity() {
         }
         if(result!=RESULT_OK)return
         val uri=data?.data?:return
-        when(request){10->importEpub(uri);11->writeBackup(uri);12->inspectBackup(uri);mcpCertificateRequest->writeMcpCertificate(uri)}
+        when(request){10->importEpub(uri);11->writeBackup(uri);12->inspectBackup(uri)}
     }
     private fun importEpub(uri: android.net.Uri) {
         toast("正在导入 EPUB…")
@@ -1492,49 +1509,32 @@ class MainActivity: Activity() {
             if(it.optString("baseUrl").isBlank() && it.optString("model").isBlank())ProviderSettings.applyPreset(it,"deepseek-flash") else it
         }
         show("aiSettings","AI 配置")
-        val content=ui.settingsContent(root)
-        val connection=ui.settingsFormGroup(content)
-        val base=ui.settingsField(connection,"Base URL",cfg.optString("baseUrl"),"https://你的接口/v1")
-        val key=ui.settingsField(connection,"API Key","",if(cfg.optString("encryptedKey").isBlank())"输入密钥" else "已保存；留空保持",password=true)
-        val model=ui.settingsField(connection,"模型名称",cfg.optString("model"),"供应商提供的模型 ID")
-        val context=ui.settingsFormGroup(content)
-        val budget=ui.settingsField(context,"上下文预算（tokens）",cfg.optString("budget","16000")).apply {
-            inputType=InputType.TYPE_CLASS_NUMBER
-        }
-        val usage=Switch(this).apply {
-            text="显示接口用量"
-            textSize=18f * ui.settingsScale
-            setTextColor(UiKit.SETTINGS_INK)
-            minimumHeight=maxOf(dp(48),ui.settingsDp(65.4f))
-            isChecked=cfg.optBoolean("requestUsage")
-            context.addView(this,LinearLayout.LayoutParams(-1,-2))
-        }
-        ui.settingsRow(connection,"选择 DeepSeek 模型") {
+        val form=AiSettingsPage(root,ui,cfg)
+        val key=form.apiKey
+        form.choosePreset.setOnClickListener {
             val ids=arrayOf("deepseek-flash","deepseek-v4-pro")
             val titles=listOf("Flash · 日常伴读（推荐）","Pro · 深度解读")
             sheet("选择 DeepSeek 模型").options(ids.mapIndexed { which,modelId ->
                 SheetAction(titles[which],modelId,"spark") {
-                    val preset=ProviderSettings.applyPreset(cfg,ids[which])
-                    base.setText(preset.getString("baseUrl"))
-                    model.setText(preset.getString("model"))
-                    budget.setText(preset.optString("budget",cfg.optString("budget","16000")))
+                    form.fillPreset(ProviderSettings.applyPreset(cfg,ids[which]))
                     toast("已填入，保存后生效；请填写 DeepSeek 的 API Key")
                 }
             }).action("取消").show()
-        }.apply {setPadding(0,paddingTop,0,paddingBottom)}
+        }
         fun save(): Boolean = try {
+            val base=form.baseUrl
             val url=runCatching{java.net.URL(base.text.toString().trim().trimEnd('/'))}.getOrElse {
                 base.error="请填写完整的 HTTPS 地址"
                 base.requestFocus()
                 throw IllegalArgumentException("请填写完整的 HTTPS 地址，例如 https://你的接口/v1")
             }
             require(url.protocol=="https" && url.userInfo==null && url.query==null && url.ref==null) {"Base URL 必须是无查询参数的 HTTPS 地址"}
-            require(model.text.isNotBlank()) {"请填写模型名称"}
-            val n=TokenBudget.parse(budget.text.toString().trim()).toString()
+            require(form.model.text.isNotBlank()) {"请填写模型名称"}
+            val n=TokenBudget.parse(form.budget.text.toString().trim()).toString()
             store.update("config") { saved ->
                 if(key.text.isNotBlank())saved.put("encryptedKey",KeyVault.encrypt(key.text.toString().trim()))
-                saved.put("baseUrl",url.toString()).put("model",model.text.toString().trim())
-                    .put("budget",n).put("requestUsage",usage.isChecked)
+                saved.put("baseUrl",url.toString()).put("model",form.model.text.toString().trim())
+                    .put("budget",n).put("requestUsage",form.requestUsage.isChecked)
             }
             key.setText("")
             key.hint="已保存；留空保持"
@@ -1544,11 +1544,10 @@ class MainActivity: Activity() {
             error(e)
             false
         }
-        val actions=ui.settingsGroup(content)
-        ui.settingsAction(actions,"保存设置",Action.PRIMARY) {
+        form.saveSettings.setOnClickListener {
             if(save())toast("已保存，将用于后续回答")
         }
-        val test=ui.settingsAction(actions,"保存并测试连接") {}
+        val test=form.testConnection
         test.setOnClickListener {
             if(save()) {
                 test.isEnabled=false
@@ -1563,8 +1562,7 @@ class MainActivity: Activity() {
                 }
             }
         }
-        val credentials=ui.settingsGroup(content)
-        ui.settingsAction(credentials,"清除 API Key",Action.DANGER) {
+        form.clearKey.setOnClickListener {
             confirm("清除接口密钥？","后续 AI 请求将暂停，原文及已保存内容仍可阅读。") {
                 store.update("config"){it.remove("encryptedKey")}
                 key.setText("")
@@ -1619,7 +1617,7 @@ class MainActivity: Activity() {
 
     private fun mcpSettings() {
         show("mcpSettings","连接电脑")
-        mcpSettingsPage=BanduMcpSettings(ui.settingsContent(root),ui,::requestMcpStart,::pickMcpCertificate)
+        mcpSettingsPage=BanduMcpSettings(ui.settingsContent(root),ui,::requestMcpStart)
     }
 
     private fun openMcpFromNotification() {
@@ -1645,22 +1643,6 @@ class MainActivity: Activity() {
     private fun startMcp() {
         try { BanduMcpService.start(this) }
         catch(_:RuntimeException) { toast("无法开启连接，请返回伴读后重试。") }
-    }
-
-    private fun pickMcpCertificate() {
-        if(BanduMcpService.state.certificate.isEmpty())return
-        startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-            .setType("application/x-pem-file").putExtra(Intent.EXTRA_TITLE,BanduMcpIdentity.CERTIFICATE_FILE),mcpCertificateRequest)
-    }
-
-    private fun writeMcpCertificate(uri: android.net.Uri) {
-        AiTasks.chat.execute {
-            val success=runCatching {
-                val pem=BanduMcpIdentity.authority(applicationContext).certificatePem()
-                checkNotNull(contentResolver.openOutputStream(uri,"wt")).use { it.write(pem.toByteArray(Charsets.UTF_8)) }
-            }.isSuccess
-            runOnUiThread {toast(if(success)"配对证书已保存" else "保存证书失败，请重新选择位置。")}
-        }
     }
 }
 

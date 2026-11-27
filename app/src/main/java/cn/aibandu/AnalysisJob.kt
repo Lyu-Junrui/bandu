@@ -2,6 +2,10 @@ package cn.aibandu
 import android.app.job.*
 import android.content.ComponentName
 import android.content.Context
+import cn.aibandu.ai.AiEngine
+import cn.aibandu.ai.AiTasks
+import cn.aibandu.ai.BookOverview
+import cn.aibandu.data.Store
 
 class AnalysisJob: JobService() {
     @Volatile private var stopped=false

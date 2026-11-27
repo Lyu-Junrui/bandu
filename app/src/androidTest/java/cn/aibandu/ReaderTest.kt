@@ -4,6 +4,17 @@ import android.test.ActivityInstrumentationTestCase2
 import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
+import cn.aibandu.ai.AiEngine
+import cn.aibandu.ai.AiTasks
+import cn.aibandu.ai.Rules
+import cn.aibandu.ai.StreamDecoder
+import cn.aibandu.content.Epub
+import cn.aibandu.data.KeyVault
+import cn.aibandu.data.Store
+import cn.aibandu.data.obj
+import cn.aibandu.data.objects
+import cn.aibandu.reader.ReaderView
+import cn.aibandu.reader.ReadingPreferences
 import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.CountDownLatch

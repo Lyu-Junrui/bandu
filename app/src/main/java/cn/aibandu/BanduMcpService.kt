@@ -16,6 +16,12 @@ import android.net.NetworkRequest
 import android.net.TetheringManager
 import android.os.Build
 import android.os.IBinder
+import cn.aibandu.data.Store
+import cn.aibandu.mcp.BanduLanAddress
+import cn.aibandu.mcp.BanduMcpHttp
+import cn.aibandu.mcp.BanduMcpIdentity
+import cn.aibandu.mcp.BanduMcpProtocol
+import cn.aibandu.mcp.BanduMcpTools
 import java.net.Inet4Address
 import java.net.NetworkInterface
 import java.net.SocketException
@@ -30,8 +36,11 @@ class BanduMcpService : Service() {
         val url: String = "",
         val certificate: String = "",
         val lastUse: Long = 0,
-        val hotspot: Boolean = false
-    )
+        val hotspot: Boolean = false,
+        val fingerprint: String = ""
+    ) {
+        val desktopAddress: String get() = if(url.isEmpty()) "" else "$url#$fingerprint"
+    }
 
     private val worker=Executors.newSingleThreadScheduledExecutor()
     private val connectivity by lazy {getSystemService(ConnectivityManager::class.java)}
@@ -108,7 +117,7 @@ class BanduMcpService : Service() {
         publish(State(Status.STARTING))
         try {
             val ca=BanduMcpIdentity.authority(applicationContext)
-            BanduMcpIdentity.token(applicationContext)
+            check(BanduMcpIdentity.password(applicationContext)!=null)
             val tools=BanduMcpTools(Store.get(applicationContext))
             val protocol=BanduMcpProtocol(tools::call) {
                 synchronized(lock) {
@@ -116,11 +125,12 @@ class BanduMcpService : Service() {
                 }
             }
             val listener=BanduMcpHttp(address.ip,PORT,BanduMcpIdentity.serverTls(ca,address.ip),
-                {if(active===this)BanduMcpIdentity.token(applicationContext) else null},protocol)
+                {if(active===this)BanduMcpIdentity.password(applicationContext) else null},protocol)
             server=listener
             listener.start(5000,true)
             boundAddress=address
-            publish(State(Status.AVAILABLE,"https://${address.ip.hostAddress}:$PORT/mcp",ca.certificatePem(),hotspot=address.hotspot))
+            publish(State(Status.AVAILABLE,"https://${address.ip.hostAddress}:$PORT/mcp",ca.certificatePem(),
+                hotspot=address.hotspot,fingerprint=BanduMcpIdentity.fingerprint(ca)))
         } catch(_:Exception) {
             closeServer()
             publish(State(Status.ERROR))

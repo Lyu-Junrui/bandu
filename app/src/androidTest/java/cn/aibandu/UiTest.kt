@@ -4,6 +4,17 @@ import android.test.ActivityInstrumentationTestCase2
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import cn.aibandu.ai.AiEngine
+import cn.aibandu.ai.AiTasks
+import cn.aibandu.ai.Provider
+import cn.aibandu.data.Store
+import cn.aibandu.data.obj
+import cn.aibandu.discussion.ConversationHistoryDrawer
+import cn.aibandu.discussion.DiscussionChrome
+import cn.aibandu.reader.ReaderChrome
+import cn.aibandu.reader.ReaderView
+import cn.aibandu.reader.ReadingPreferences
+import cn.aibandu.ui.UiKit
 import org.json.JSONArray
 import org.json.JSONObject
 import android.os.SystemClock

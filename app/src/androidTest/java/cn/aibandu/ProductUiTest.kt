@@ -8,6 +8,11 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
+import cn.aibandu.ai.AiTasks
+import cn.aibandu.data.Store
+import cn.aibandu.data.obj
+import cn.aibandu.reader.ReaderView
+import cn.aibandu.reader.ReadingPreferences
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File

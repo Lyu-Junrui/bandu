@@ -1,4 +1,20 @@
-# 伴读 Android
+# 伴读
+
+## Electron 桌面端 0.1.0
+
+桌面端可以批量导入或拖入 EPUB，按书名或作者搜索，在目录中跳转，调节字号和深浅主题，退出重开后继续阅读。书籍副本和阅读位置保存在本机。第一版支持无 DRM 的流式 EPUB，正文采用桌面阅读排版。
+
+左侧「连接手机」可以查看手机书架、目录和正文，并从手机的最近阅读位置接着读。电脑与手机需要接入同一个 Wi-Fi，或让电脑接入手机热点。使用当前源码构建的 Android 和桌面端，在手机阅读页打开「设置 → 连接电脑」，设置并保存密码，再开启服务。点「复制服务地址」，在桌面端粘贴完整地址并输入密码。连接通过 HTTPS 加密，桌面端会根据地址自动验证手机身份。手机书架是只读的，电脑上的本地阅读进度保存在电脑上。桌面端记住地址，每次重新连接时输入密码。
+
+使用 Node.js 24 和 pnpm 11，在仓库根目录运行以下命令启动。
+
+~~~powershell
+cd desktop
+pnpm install --frozen-lockfile
+pnpm start
+~~~
+
+在同一目录运行 `pnpm run package:win` 生成 Windows x64 免安装版。双击 `desktop/dist/Bandu-win32-x64/Bandu.exe` 启动，并将整个 `Bandu-win32-x64` 文件夹一起移动或分发。
 
 ## 仓库文件与构建产物
 
@@ -6,41 +22,56 @@
 
 构建缓存、构建目录、临时日志、实验目录、宣传视频、本机 SDK 配置和密钥由 .gitignore 排除；本机 SDK 配置请自行保留。文档及验证记录中的历史截图继续保留。
 
+### 当前源码目录
 
-## 0.19.2 局域网电脑伴读
+Android 仍使用 `:app` 模块。在 [Android 源码](app/src/main/java/cn/aibandu)中，`cn.aibandu` 保留 Activity、系统 Job 和 Service 入口，业务实现按以下子包组织。
 
-下载 [伴读 0.19.2 Android APK](dist/伴读-0.19.2-debug.apk)。在手机阅读页呼出工具，进入「设置 → 连接电脑」，点「开启服务」。电脑可接入手机热点，也可和手机接入同一个支持设备互访的 Wi-Fi。覆盖安装后，之前配对用的证书和密钥仍可使用。服务在锁屏或切入其他 App 后继续运行，允许通知时可以从通知直接停止。
+| 子包 | 职责 |
+| --- | --- |
+| `library`、`content` | 书架、封面、EPUB 解析与正文索引 |
+| `reader` | 阅读器、目录、全文搜索、外观和续读会话 |
+| `ai`、`discussion` | AI 供应商与设置、书籍知识、讨论和历史 |
+| `notes`、`text` | 笔记、Markdown 和原文引用 |
+| `speech`、`mcp` | 朗读，以及手机与电脑的局域网连接 |
+| `data`、`ui` | 存储、备份、密钥、JSON 工具和通用界面组件 |
+
+[Android 单元测试](app/src/test/java/cn/aibandu)和[设备测试](app/src/androidTest/java/cn/aibandu)沿用对应业务子包。跨功能设备测试和共享夹具位于 `cn.aibandu`。
+
+Electron 的[主进程](desktop/src/main)管理本地书库、EPUB 和手机连接，[渲染进程](desktop/src/renderer)包含 HTML、交互和样式。[预加载脚本](desktop/src/preload.cjs)提供 `window.bandu` 接口，构建入口产物为 `desktop/build/main.cjs`。
+
+### 开发验证
+
+在仓库根目录运行 Android 构建、单元测试、Lint 和分页检查。设备测试使用独立的 Android 测试设备或模拟器。连接多台设备时，将 `ANDROID_SERIAL` 设为测试设备的序列号。
+
+~~~powershell
+.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug --console=plain
+node tools/check-paging.cjs
+.\gradlew.bat :app:connectedDebugAndroidTest --console=plain
+.\gradlew.bat :app:connectedDebugAndroidTest '-Pandroid.testInstrumentationRunnerArguments.class=cn.aibandu.mcp.BanduMcpDeviceTest' --console=plain
+~~~
+
+在 `desktop` 目录检查 JavaScript 语法、构建并启动桌面端，再验证 Windows 打包程序。
+
+~~~powershell
+Get-ChildItem -Recurse -File src -Include *.cjs,*.js | ForEach-Object { node --check $_.FullName }
+pnpm run build
+pnpm start
+pnpm run package:win
+~~~
+
+## 当前源码的局域网 Codex 接入
+
+使用当前源码构建 Android 应用。在手机阅读页呼出工具，进入「设置 → 连接电脑」，设置并保存密码，再开启服务。更新到密码版后，需要在手机上设置一次密码。电脑可接入手机热点，也可和手机接入同一个支持设备互访的 Wi-Fi。服务在锁屏或切入其他 App 后继续运行，允许通知时可以从通知直接停止。
 
 ### 在 Windows 上连接 Codex
 
-在手机上点「复制 Codex 配对提示词」，把整段粘贴到这台电脑上的 Codex 会话。提示词已填入当前服务地址、证书、配对密钥，以及保留已有配置并验证连接的步骤。提示词包含可以访问书架的密钥，请只发给你信任的 Codex 会话。手机网络改变导致地址更新时，可以重新复制一份。
+在手机上点「复制 Codex 配对提示词」，把整段粘贴到这台电脑上的 Codex 会话。提示词包含地址、连接密码、HTTPS 信任配置，以及保留已有配置并验证连接的步骤。请只发给你信任的 Codex 会话。手机网络改变导致地址更新时，可以重新复制一份。
 
-如需手动配置，按以下步骤操作。
+连接后，在手机打开一本书。到 Codex 输入「接着我在手机上的位置，解读这一章，引用原文，并把结论存成笔记」。手机本书笔记中的引用可以打开原文并跳回对应段落。
 
-1. 在手机「连接电脑」页保存 `bandu-mcp-ca.pem`，把证书拷到电脑。记下服务地址与配对密钥。
-2. 在电脑的 `~/.codex/config.toml` 中添加下面的配置。把示例地址换成手机显示的完整地址。
+手机的 HTTPS 服务通过连接密码授权访问整套书架。更换密码后，后续请求须使用新密码。Wi-Fi 改变导致地址变化时，更新配置里的 URL。电脑 Agent 可能把为回答问题读取的原文传给它使用的模型服务。
 
-   ```toml
-   [mcp_servers.bandu]
-   url = "https://192.168.1.25:8765/mcp"
-   bearer_token_env_var = "BANDU_MCP_TOKEN"
-   ```
-
-3. 在证书所在目录打开 PowerShell，设置本次进程的证书和密钥，再启动 Codex CLI。交互会话中用 `/mcp` 查看工具是否可用。
-
-   ```powershell
-   $env:CODEX_CA_CERTIFICATE = (Resolve-Path -LiteralPath '.\bandu-mcp-ca.pem').Path
-   $env:BANDU_MCP_TOKEN = Read-Host '输入手机显示的配对密钥'
-   codex
-   ```
-
-   使用 Codex 桌面应用时，让它的进程能读到同名环境变量。例如可在 Windows 的用户环境变量中设好这两项，再完全退出并重开 Codex。证书路径用绝对路径。已有自定义 CA 文件时，可把伴读证书追加到该 PEM 文件的副本，再指向这个副本。
-
-4. 在手机打开一本书。到 Codex 输入「接着我在手机上的位置，解读这一章，引用原文，并把结论存成笔记」。手机本书笔记中的引用可以打开原文并跳回对应段落。
-
-手机的 HTTPS 服务通过配对密钥授权访问整套书架。更换密钥后，旧密钥立即失效。Wi-Fi 改变导致地址变化时，更新配置里的 URL。使用 Android 前台服务可以跨普通锁屏继续访问，长时间静置后的网络可用性受设备休眠策略影响。电脑 Agent 可能把为回答问题读取的原文传给它使用的模型服务。
-
-其他客户端可使用同一 Streamable HTTP 地址、信任导出的 PEM 证书，并发送 `Authorization: Bearer <配对密钥>`。
+其他客户端可使用 Codex 提示词中的 Streamable HTTP 地址与 PEM 信任配置，并发送 `Authorization: Bearer <连接密码>`。
 
 ## 0.16.0 Android 安装包
 

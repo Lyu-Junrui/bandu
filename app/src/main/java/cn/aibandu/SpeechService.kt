@@ -8,6 +8,12 @@ import android.media.session.PlaybackState
 import android.os.*
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import cn.aibandu.ai.CancelToken
+import cn.aibandu.data.Store
+import cn.aibandu.speech.AliyunSpeech
+import cn.aibandu.speech.SpeechContent
+import cn.aibandu.speech.SpeechRates
+import cn.aibandu.speech.SpeechSettings
 import org.json.JSONObject
 import java.io.File
 import java.util.Locale

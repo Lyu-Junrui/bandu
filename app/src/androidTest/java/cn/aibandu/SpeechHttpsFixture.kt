@@ -1,6 +1,7 @@
 package cn.aibandu
 
 import android.content.Context
+import cn.aibandu.data.obj
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.net.Socket

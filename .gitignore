@@ -38,3 +38,7 @@ premium-audit.json
 # OS files
 .DS_Store
 Thumbs.db
+
+# Electron desktop dependencies and packaged builds
+/desktop/node_modules/
+/desktop/dist/
