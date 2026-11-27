@@ -1,0 +1,1 @@
+source=1254x1254 crop=995@129,135 cleared=56038px fill=#018350

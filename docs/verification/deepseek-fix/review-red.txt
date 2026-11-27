@@ -1,0 +1,39 @@
+
+cn.aibandu.ReaderTest:
+Failure in testInvalidAnswerWithRetrieveNeverCommits:
+junit.framework.AssertionFailedError: Invalid answer was accepted: 123
+	at cn.aibandu.ReaderTest.testInvalidAnswerWithRetrieveNeverCommits$lambda$1(ReaderTest.kt:199)
+	at cn.aibandu.ReaderTest.$r8$lambda$vIkARyZp3pxe3f008kPNd4R8rOQ(Unknown Source:0)
+	at cn.aibandu.ReaderTest$$ExternalSyntheticLambda49.invoke(D8$$SyntheticClass:0)
+	at cn.aibandu.ReaderTest.fixtureConfig(ReaderTest.kt:140)
+	at cn.aibandu.ReaderTest.testInvalidAnswerWithRetrieveNeverCommits(ReaderTest.kt:194)
+	at android.test.InstrumentationTestCase.runMethod(InstrumentationTestCase.java:220)
+	at android.test.InstrumentationTestCase.runTest(InstrumentationTestCase.java:205)
+	at android.test.ActivityInstrumentationTestCase2.runTest(ActivityInstrumentationTestCase2.java:192)
+	at android.test.AndroidTestRunner.runTest(AndroidTestRunner.java:195)
+	at android.test.AndroidTestRunner.runTest(AndroidTestRunner.java:181)
+	at android.test.InstrumentationTestRunner.onStart(InstrumentationTestRunner.java:564)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2189)
+
+Failure in testWholeBookReplyIncludesActualTextBeforeAnalysis:
+junit.framework.AssertionFailedError
+	at cn.aibandu.ReaderTest.testWholeBookReplyIncludesActualTextBeforeAnalysis$lambda$1(ReaderTest.kt:222)
+	at cn.aibandu.ReaderTest.$r8$lambda$l_EdVwTD6eoV-gNPwuq11HumabQ(Unknown Source:0)
+	at cn.aibandu.ReaderTest$$ExternalSyntheticLambda44.invoke(D8$$SyntheticClass:0)
+	at cn.aibandu.ReaderTest.fixtureConfig(ReaderTest.kt:140)
+	at cn.aibandu.ReaderTest.testWholeBookReplyIncludesActualTextBeforeAnalysis(ReaderTest.kt:209)
+	at android.test.InstrumentationTestCase.runMethod(InstrumentationTestCase.java:220)
+	at android.test.InstrumentationTestCase.runTest(InstrumentationTestCase.java:205)
+	at android.test.ActivityInstrumentationTestCase2.runTest(ActivityInstrumentationTestCase2.java:192)
+	at android.test.AndroidTestRunner.runTest(AndroidTestRunner.java:195)
+	at android.test.AndroidTestRunner.runTest(AndroidTestRunner.java:181)
+	at android.test.InstrumentationTestRunner.onStart(InstrumentationTestRunner.java:564)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2189)
+
+Test results for InstrumentationTestRunner=.F.F
+Time: 0.347
+
+FAILURES!!!
+Tests run: 2,  Failures: 2,  Errors: 0
+
+

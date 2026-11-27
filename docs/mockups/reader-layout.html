@@ -1,0 +1,43 @@
+<style>
+.layouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}.phone{background:#faf7ef;color:#28372e;border:6px solid #28352f;border-radius:30px;max-width:350px;margin:auto;overflow:hidden;font:14px/1.65 system-ui}.bar{padding:13px 16px;border-bottom:1px solid #deded3;display:flex;justify-content:space-between;align-items:center}.book{padding:20px;font-family:serif}.book h3{font-size:19px;margin:0 0 14px}.book p{margin:10px 0;text-indent:2em}.phone button{font:inherit;border:1px solid #ccd4c9;border-radius:9px;background:#fffdf6;color:#315342;padding:8px 10px;cursor:pointer}.phone button:hover{background:#e4ecdf}.tabs{display:flex;gap:6px;justify-content:center;padding:10px}.tabs .on{background:#315342;color:white}.ai{background:#f0f4ed;padding:16px;border-top:1px solid #cdd8c9}.ai h4{margin:0 0 8px;font-size:15px}.bubble{background:#fffefa;padding:12px;border-radius:12px;margin:10px 0}.quote{display:block;text-align:left;width:100%;margin:10px 0}.composer{margin-top:12px;border:1px solid #cbd2c7;border-radius:12px;background:white;padding:10px;color:#6d786f}.meta{font-size:12px;color:#73816f}.foot{padding:10px 16px;display:flex;justify-content:space-between;border-top:1px solid #ddd}.option-label{font-size:19px;margin:18px 0 6px}.explain{font-size:14px;line-height:1.7}.pick{width:100%;margin-top:10px;padding:12px;border-radius:10px;border:1px solid #9aab98;background:transparent;color:inherit;font:inherit;cursor:pointer}.selected .pick{background:#315342;color:white}.selected .phone{outline:3px solid #88a77b;outline-offset:4px}.highlight{background:#e2eab5}.toast{min-height:24px;font-size:13px;color:#486344}.reading-only{min-height:410px}.sheet{border-radius:22px 22px 0 0;box-shadow:0 -5px 15px #22332212}.panel-only{min-height:440px}@media(max-width:950px){.layouts{grid-template-columns:1fr}.layout{max-width:390px;margin:auto;width:100%}} 
+</style>
+<h2>读原文与问 AI，你更喜欢哪一种？</h2>
+<p class="subtitle">安卓竖屏 · 布局草图 · 内容为虚构示例，不代表真实书籍总结</p>
+<div class="layouts">
+<section class="layout" data-choice="a">
+ <div class="phone">
+  <div class="bar"><span>‹ 山间观察札记</span><span>⋯</span></div>
+  <div class="book"><div class="meta">第一章 · 观察从哪里开始</div><h3>放慢脚步，才看得见</h3><p>清晨，我沿着溪流向山里走去。同一条小路，每次经过，总有不同的发现。</p><p class="source">观察的起点，是暂时放下我们以为自己已经知道的答案。</p></div>
+  <div class="ai"><h4>AI 伴读 · 第一章</h4><div class="bubble">这一章讲的是：先认真看，再急着下结论。作者用山间散步说明，熟悉并不等于理解。<button class="quote" onclick="jump(this)">“观察的起点，是暂时放下……” ↗ 原文</button></div><button onclick="note(this)">记录一下</button><div class="composer">问问这本书……　↑</div><div class="toast" aria-live="polite"></div></div>
+  <div class="foot"><span>目录</span><span>笔记</span><span>书籍记忆</span></div>
+ </div>
+ <h3 class="option-label">A · 上下同屏</h3><p class="explain">上方原文，下方 AI。对照最直接，但两边的阅读空间都较小。</p><button class="pick" onclick="choose(this)">选择 A</button>
+</section>
+<section class="layout" data-choice="b">
+ <div class="phone">
+  <div class="bar"><span>‹ 山间观察札记</span><span>⋯</span></div>
+  <div class="tabs"><button class="on" onclick="switchB(false)">阅读</button><button onclick="switchB(true)">AI 伴读</button></div>
+  <div id="b-read" class="book reading-only"><div class="meta">第一章 · 观察从哪里开始</div><h3>放慢脚步，才看得见</h3><p>清晨，我沿着溪流向山里走去。同一条小路，每次经过，总有不同的发现。</p><p class="source">观察的起点，是暂时放下我们以为自己已经知道的答案。</p><p>我停在一块石头旁，第一次留意到水流如何绕过它，又在下游重新汇合。</p><div class="meta">点击上方「AI 伴读」查看讲解</div></div>
+  <div id="b-chat" class="ai panel-only" hidden><h4>这本书，先这样理解</h4><div class="bubble">这本书围绕“怎样重新观察日常”展开。从山间行走，到记录与反思，作者鼓励我们用具体观察代替习惯判断。</div><div class="meta">你：第一章讲了什么？</div><div class="bubble">先看见事实，再形成解释。第一章用散步的故事把这个方法讲清楚。<button class="quote" onclick="switchB(false);jump(this.closest('.phone').querySelector('#b-read'))">“观察的起点，是暂时放下……” ↗ 原文</button></div><button onclick="note(this)">记录一下</button><div class="composer">继续提问……　↑</div><div class="toast" aria-live="polite"></div></div>
+  <div class="foot"><span>目录</span><span>笔记</span><span>书籍记忆</span></div>
+ </div>
+ <h3 class="option-label">B · 阅读 / AI 切换</h3><p class="explain">每次专注一件事，空间完整。点引用切回原文，再切回可接着聊天。</p><button class="pick" onclick="choose(this)">选择 B</button>
+</section>
+<section class="layout" data-choice="c">
+ <div class="phone">
+  <div class="bar"><span>‹ 山间观察札记</span><button onclick="toggleC()">AI 伴读</button></div>
+  <div class="book"><div class="meta">第一章 · 观察从哪里开始</div><h3>放慢脚步，才看得见</h3><p>清晨，我沿着溪流向山里走去。同一条小路，每次经过，总有不同的发现。</p><p class="source">观察的起点，是暂时放下我们以为自己已经知道的答案。</p></div>
+  <div id="c-chat" class="ai sheet"><div class="meta" style="text-align:center">━━</div><h4>AI 伴读 <button style="float:right" onclick="toggleC()">收起</button></h4><div class="bubble">这一章讲的是：先认真看，再急着下结论。作者用山间散步说明，熟悉并不等于理解。<button class="quote" onclick="jump(this);document.getElementById('c-chat').hidden=true">“观察的起点，是暂时放下……” ↗ 原文</button></div><button onclick="note(this)">记录一下</button><div class="composer">问问这本书……　↑</div><div class="toast" aria-live="polite"></div></div>
+  <div class="foot"><span>目录</span><span>笔记</span><span>书籍记忆</span></div>
+ </div>
+ <h3 class="option-label">C · 按需展开 AI</h3><p class="explain">平时全屏读书，需要时展开聊天面板。收起后回到原文，适合边读边问。</p><button class="pick" onclick="choose(this)">选择 C</button>
+</section>
+</div>
+<p id="chosen" aria-live="polite" style="margin-top:24px">尚未选择；可以先试试切换、收起和原文引用。</p>
+<script>
+function choose(button){document.querySelectorAll('.layout').forEach(x=>x.classList.remove('selected'));const section=button.closest('.layout');section.classList.add('selected');document.getElementById('chosen').textContent='当前选择：'+section.querySelector('h3.option-label').textContent;if(typeof toggleSelect==='function')toggleSelect(section)}
+function switchB(chat){document.getElementById('b-read').hidden=chat;document.getElementById('b-chat').hidden=!chat;document.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('on',i===(chat?1:0)))}
+function toggleC(){const p=document.getElementById('c-chat');p.hidden=!p.hidden}
+function jump(el){const p=el.closest('.phone').querySelector('.source');p.classList.add('highlight');p.scrollIntoView({behavior:'smooth',block:'nearest'});setTimeout(()=>p.classList.remove('highlight'),2500)}
+function note(el){el.closest('.ai').querySelector('.toast').textContent='示例笔记已整理：先观察事实，再形成解释。位置：第一章。'}
+</script>

@@ -1,0 +1,4 @@
+<resources>
+    <!-- Matches the tile fill of the brand artwork so the adaptive icon has no seam. -->
+    <color name="brand_green">#289DF3</color>
+</resources>

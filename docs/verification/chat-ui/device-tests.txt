@@ -1,0 +1,10 @@
+# 0.6.0 设备测试 2026-11-01 00:37 emulator-5586 API29
+
+cn.aibandu.ReaderTest:...................
+cn.aibandu.UiTest:.......
+Test results for InstrumentationTestRunner=..........................
+Time: 47.189
+
+OK (26 tests)
+
+

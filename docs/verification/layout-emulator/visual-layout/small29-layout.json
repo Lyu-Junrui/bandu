@@ -1,0 +1,3870 @@
+{
+  "shelf": {
+    "density": 2.625,
+    "fontScale": 1.3,
+    "views": [
+      {
+        "type": "EditText",
+        "label": "搜索书架",
+        "bounds": [
+          150,
+          105,
+          773,
+          240
+        ],
+        "size": [
+          623,
+          135
+        ],
+        "padding": [
+          26,
+          31,
+          0,
+          31
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "伴读",
+        "bounds": [
+          57,
+          276,
+          337,
+          412
+        ],
+        "size": [
+          280,
+          136
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "导入",
+        "bounds": [
+          337,
+          281,
+          573,
+          407
+        ],
+        "size": [
+          236,
+          126
+        ],
+        "padding": [
+          36,
+          21,
+          36,
+          21
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "管理",
+        "bounds": [
+          573,
+          281,
+          809,
+          407
+        ],
+        "size": [
+          236,
+          126
+        ],
+        "padding": [
+          36,
+          21,
+          36,
+          21
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "默认",
+        "bounds": [
+          36,
+          422,
+          228,
+          548
+        ],
+        "size": [
+          192,
+          126
+        ],
+        "padding": [
+          36,
+          21,
+          36,
+          21
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "更新",
+        "bounds": [
+          228,
+          422,
+          420,
+          548
+        ],
+        "size": [
+          192,
+          126
+        ],
+        "padding": [
+          36,
+          21,
+          36,
+          21
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "进度",
+        "bounds": [
+          420,
+          422,
+          612,
+          548
+        ],
+        "size": [
+          192,
+          126
+        ],
+        "padding": [
+          36,
+          21,
+          36,
+          21
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "书名",
+        "bounds": [
+          612,
+          422,
+          804,
+          548
+        ],
+        "size": [
+          192,
+          126
+        ],
+        "padding": [
+          36,
+          21,
+          36,
+          21
+        ]
+      },
+      {
+        "type": "BookCoverView",
+        "label": "学会提问，打开本书空间",
+        "bounds": [
+          57,
+          590,
+          391,
+          1070
+        ],
+        "size": [
+          334,
+          480
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "学会提问",
+        "bounds": [
+          57,
+          590,
+          391,
+          696
+        ],
+        "size": [
+          334,
+          106
+        ],
+        "padding": [
+          31,
+          39,
+          23,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "伴读",
+        "bounds": [
+          88,
+          1007,
+          148,
+          1044
+        ],
+        "size": [
+          60,
+          37
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "学会提问",
+        "bounds": [
+          57,
+          1070,
+          391,
+          1160
+        ],
+        "size": [
+          334,
+          90
+        ],
+        "padding": [
+          0,
+          26,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "BookCoverView",
+        "label": "第一性原理，打开本书空间",
+        "bounds": [
+          448,
+          590,
+          782,
+          1070
+        ],
+        "size": [
+          334,
+          480
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "第一性原理",
+        "bounds": [
+          448,
+          590,
+          782,
+          696
+        ],
+        "size": [
+          334,
+          106
+        ],
+        "padding": [
+          31,
+          39,
+          23,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "伴读",
+        "bounds": [
+          479,
+          1007,
+          539,
+          1044
+        ],
+        "size": [
+          60,
+          37
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "第一性原理",
+        "bounds": [
+          448,
+          1070,
+          782,
+          1160
+        ],
+        "size": [
+          334,
+          90
+        ],
+        "padding": [
+          0,
+          26,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "BookCoverView",
+        "label": "福格行为模型，打开本书空间",
+        "bounds": [
+          57,
+          1254,
+          391,
+          1355
+        ],
+        "size": [
+          334,
+          480
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "福格行为模型",
+        "bounds": [
+          57,
+          1254,
+          391,
+          1355
+        ],
+        "size": [
+          334,
+          180
+        ],
+        "padding": [
+          31,
+          39,
+          23,
+          0
+        ]
+      },
+      {
+        "type": "BookCoverView",
+        "label": "结构化表达，打开本书空间",
+        "bounds": [
+          448,
+          1254,
+          782,
+          1355
+        ],
+        "size": [
+          334,
+          480
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "结构化表达",
+        "bounds": [
+          448,
+          1254,
+          782,
+          1355
+        ],
+        "size": [
+          334,
+          106
+        ],
+        "padding": [
+          31,
+          39,
+          23,
+          0
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "书架",
+        "bounds": [
+          36,
+          1355,
+          292,
+          1554
+        ],
+        "size": [
+          256,
+          199
+        ],
+        "padding": [
+          0,
+          34,
+          0,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "听书",
+        "bounds": [
+          292,
+          1355,
+          548,
+          1554
+        ],
+        "size": [
+          256,
+          199
+        ],
+        "padding": [
+          0,
+          34,
+          0,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "我",
+        "bounds": [
+          548,
+          1355,
+          804,
+          1554
+        ],
+        "size": [
+          256,
+          199
+        ],
+        "padding": [
+          0,
+          34,
+          0,
+          34
+        ]
+      }
+    ]
+  },
+  "profile": {
+    "density": 2.625,
+    "fontScale": 1.3,
+    "views": [
+      {
+        "type": "Button",
+        "label": "设置",
+        "bounds": [
+          683,
+          89,
+          809,
+          215
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          31,
+          31,
+          31,
+          31
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "我的阅读",
+        "bounds": [
+          240,
+          316,
+          627,
+          431
+        ],
+        "size": [
+          387,
+          115
+        ],
+        "padding": [
+          47,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "我的书籍",
+        "bounds": [
+          109,
+          572,
+          572,
+          680
+        ],
+        "size": [
+          463,
+          108
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "5 本",
+        "bounds": [
+          572,
+          554,
+          731,
+          699
+        ],
+        "size": [
+          159,
+          145
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "LinearLayout",
+        "label": "在读，1",
+        "bounds": [
+          52,
+          767,
+          405,
+          1019
+        ],
+        "size": [
+          353,
+          252
+        ],
+        "padding": [
+          47,
+          42,
+          36,
+          42
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "在读",
+        "bounds": [
+          177,
+          812,
+          322,
+          884
+        ],
+        "size": [
+          145,
+          72
+        ],
+        "padding": [
+          23,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "1",
+        "bounds": [
+          99,
+          887,
+          369,
+          974
+        ],
+        "size": [
+          270,
+          87
+        ],
+        "padding": [
+          102,
+          15,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "LinearLayout",
+        "label": "读完，0",
+        "bounds": [
+          435,
+          767,
+          788,
+          1019
+        ],
+        "size": [
+          353,
+          252
+        ],
+        "padding": [
+          47,
+          42,
+          36,
+          42
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "读完",
+        "bounds": [
+          560,
+          812,
+          705,
+          884
+        ],
+        "size": [
+          145,
+          72
+        ],
+        "padding": [
+          23,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "0",
+        "bounds": [
+          482,
+          887,
+          752,
+          974
+        ],
+        "size": [
+          270,
+          87
+        ],
+        "padding": [
+          102,
+          15,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "LinearLayout",
+        "label": "笔记，0",
+        "bounds": [
+          52,
+          1050,
+          405,
+          1302
+        ],
+        "size": [
+          353,
+          252
+        ],
+        "padding": [
+          47,
+          42,
+          36,
+          42
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "笔记",
+        "bounds": [
+          177,
+          1095,
+          322,
+          1167
+        ],
+        "size": [
+          145,
+          72
+        ],
+        "padding": [
+          23,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "0",
+        "bounds": [
+          99,
+          1170,
+          369,
+          1257
+        ],
+        "size": [
+          270,
+          87
+        ],
+        "padding": [
+          102,
+          15,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "LinearLayout",
+        "label": "讨论，0",
+        "bounds": [
+          435,
+          1050,
+          788,
+          1302
+        ],
+        "size": [
+          353,
+          252
+        ],
+        "padding": [
+          47,
+          42,
+          36,
+          42
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "讨论",
+        "bounds": [
+          560,
+          1095,
+          705,
+          1167
+        ],
+        "size": [
+          145,
+          72
+        ],
+        "padding": [
+          23,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "0",
+        "bounds": [
+          482,
+          1170,
+          752,
+          1257
+        ],
+        "size": [
+          270,
+          87
+        ],
+        "padding": [
+          102,
+          15,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "LinearLayout",
+        "label": "设置",
+        "bounds": [
+          94,
+          1348,
+          746,
+          1355
+        ],
+        "size": [
+          652,
+          189
+        ],
+        "padding": [
+          10,
+          26,
+          10,
+          26
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "书架",
+        "bounds": [
+          36,
+          1355,
+          292,
+          1554
+        ],
+        "size": [
+          256,
+          199
+        ],
+        "padding": [
+          0,
+          34,
+          0,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "听书",
+        "bounds": [
+          292,
+          1355,
+          548,
+          1554
+        ],
+        "size": [
+          256,
+          199
+        ],
+        "padding": [
+          0,
+          34,
+          0,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "我",
+        "bounds": [
+          548,
+          1355,
+          804,
+          1554
+        ],
+        "size": [
+          256,
+          199
+        ],
+        "padding": [
+          0,
+          34,
+          0,
+          34
+        ]
+      }
+    ]
+  },
+  "settings": {
+    "density": 2.625,
+    "fontScale": 1.3,
+    "views": [
+      {
+        "type": "Button",
+        "label": "返回",
+        "bounds": [
+          15,
+          78,
+          141,
+          204
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          31,
+          31,
+          31,
+          31
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "设置",
+        "bounds": [
+          151,
+          100,
+          693,
+          181
+        ],
+        "size": [
+          542,
+          81
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "朗读播放控制",
+        "bounds": [
+          693,
+          78,
+          819,
+          204
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          31,
+          31,
+          31,
+          31
+        ]
+      },
+      {
+        "type": "LinearLayout",
+        "label": "AI 配置",
+        "bounds": [
+          88,
+          270,
+          752,
+          459
+        ],
+        "size": [
+          664,
+          189
+        ],
+        "padding": [
+          10,
+          26,
+          10,
+          26
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "AI 配置",
+        "bounds": [
+          208,
+          332,
+          700,
+          396
+        ],
+        "size": [
+          492,
+          64
+        ],
+        "padding": [
+          36,
+          0,
+          21,
+          0
+        ]
+      },
+      {
+        "type": "LinearLayout",
+        "label": "语音朗读 · TTS",
+        "bounds": [
+          88,
+          461,
+          752,
+          650
+        ],
+        "size": [
+          664,
+          189
+        ],
+        "padding": [
+          10,
+          26,
+          10,
+          26
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "语音朗读 · TTS",
+        "bounds": [
+          208,
+          523,
+          700,
+          587
+        ],
+        "size": [
+          492,
+          64
+        ],
+        "padding": [
+          36,
+          0,
+          21,
+          0
+        ]
+      },
+      {
+        "type": "LinearLayout",
+        "label": "阅读外观",
+        "bounds": [
+          88,
+          652,
+          752,
+          841
+        ],
+        "size": [
+          664,
+          189
+        ],
+        "padding": [
+          10,
+          26,
+          10,
+          26
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "阅读外观",
+        "bounds": [
+          208,
+          714,
+          700,
+          778
+        ],
+        "size": [
+          492,
+          64
+        ],
+        "padding": [
+          36,
+          0,
+          21,
+          0
+        ]
+      },
+      {
+        "type": "LinearLayout",
+        "label": "数据备份",
+        "bounds": [
+          88,
+          843,
+          752,
+          1032
+        ],
+        "size": [
+          664,
+          189
+        ],
+        "padding": [
+          10,
+          26,
+          10,
+          26
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "数据备份",
+        "bounds": [
+          208,
+          905,
+          700,
+          969
+        ],
+        "size": [
+          492,
+          64
+        ],
+        "padding": [
+          36,
+          0,
+          21,
+          0
+        ]
+      }
+    ]
+  },
+  "book-options": {
+    "density": 2.625,
+    "fontScale": 1.3,
+    "views": [
+      {
+        "type": "android.widget.FrameLayout",
+        "label": "",
+        "bounds": [
+          0,
+          1092,
+          840,
+          1554
+        ]
+      },
+      {
+        "type": "android.widget.FrameLayout",
+        "label": "",
+        "bounds": [
+          0,
+          1092,
+          840,
+          1554
+        ]
+      },
+      {
+        "type": "android.widget.FrameLayout",
+        "label": "",
+        "bounds": [
+          0,
+          1092,
+          840,
+          1554
+        ]
+      },
+      {
+        "type": "android.widget.LinearLayout",
+        "label": "",
+        "bounds": [
+          0,
+          1092,
+          840,
+          1554
+        ]
+      },
+      {
+        "type": "android.widget.FrameLayout",
+        "label": "",
+        "bounds": [
+          0,
+          1092,
+          840,
+          1554
+        ]
+      },
+      {
+        "type": "android.widget.FrameLayout",
+        "label": "",
+        "bounds": [
+          0,
+          1092,
+          840,
+          1554
+        ]
+      },
+      {
+        "type": "android.widget.LinearLayout",
+        "label": "",
+        "bounds": [
+          0,
+          1092,
+          840,
+          1554
+        ]
+      },
+      {
+        "type": "android.view.View",
+        "label": "",
+        "bounds": [
+          375,
+          1118,
+          464,
+          1128
+        ]
+      },
+      {
+        "type": "android.widget.LinearLayout",
+        "label": "",
+        "bounds": [
+          0,
+          1154,
+          840,
+          1340
+        ]
+      },
+      {
+        "type": "android.widget.LinearLayout",
+        "label": "",
+        "bounds": [
+          57,
+          1154,
+          688,
+          1319
+        ]
+      },
+      {
+        "type": "android.widget.TextView",
+        "label": "书籍管理",
+        "bounds": [
+          57,
+          1154,
+          688,
+          1250
+        ]
+      },
+      {
+        "type": "android.widget.TextView",
+        "label": "第一性原理",
+        "bounds": [
+          57,
+          1250,
+          688,
+          1319
+        ]
+      },
+      {
+        "type": "android.widget.Button",
+        "label": "关闭",
+        "bounds": [
+          688,
+          1173,
+          814,
+          1299
+        ]
+      },
+      {
+        "type": "android.widget.ScrollView",
+        "label": "",
+        "bounds": [
+          0,
+          1340,
+          840,
+          1554
+        ]
+      },
+      {
+        "type": "android.widget.LinearLayout",
+        "label": "",
+        "bounds": [
+          0,
+          1340,
+          840,
+          1554
+        ]
+      },
+      {
+        "type": "android.widget.LinearLayout",
+        "label": "删除书籍，同时移除原文、笔记与对话",
+        "bounds": [
+          57,
+          1340,
+          783,
+          1523
+        ]
+      },
+      {
+        "type": "android.widget.ImageView",
+        "label": "",
+        "bounds": [
+          67,
+          1376,
+          177,
+          1486
+        ]
+      },
+      {
+        "type": "android.widget.LinearLayout",
+        "label": "",
+        "bounds": [
+          177,
+          1363,
+          731,
+          1500
+        ]
+      },
+      {
+        "type": "android.widget.TextView",
+        "label": "删除书籍",
+        "bounds": [
+          213,
+          1363,
+          710,
+          1434
+        ]
+      },
+      {
+        "type": "android.widget.TextView",
+        "label": "同时移除原文、笔记与对话",
+        "bounds": [
+          213,
+          1434,
+          710,
+          1500
+        ]
+      },
+      {
+        "type": "android.widget.ImageView",
+        "label": "",
+        "bounds": [
+          731,
+          1405,
+          773,
+          1457
+        ]
+      }
+    ]
+  },
+  "book-space": {
+    "density": 2.625,
+    "fontScale": 1.3,
+    "views": [
+      {
+        "type": "Button",
+        "label": "返回",
+        "bounds": [
+          15,
+          84,
+          141,
+          210
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          31,
+          31,
+          31,
+          31
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "第一性原理",
+        "bounds": [
+          151,
+          78,
+          567,
+          159
+        ],
+        "size": [
+          416,
+          81
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "本书空间",
+        "bounds": [
+          151,
+          159,
+          567,
+          217
+        ],
+        "size": [
+          416,
+          58
+        ],
+        "padding": [
+          0,
+          5,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "朗读播放控制",
+        "bounds": [
+          567,
+          84,
+          693,
+          210
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          31,
+          31,
+          31,
+          31
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "书籍空间选项",
+        "bounds": [
+          693,
+          84,
+          819,
+          210
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          31,
+          31,
+          31,
+          31
+        ]
+      },
+      {
+        "type": "BookCoverView",
+        "label": "第一性原理封面，打开全书讲解",
+        "bounds": [
+          52,
+          311,
+          230,
+          568
+        ],
+        "size": [
+          178,
+          257
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "第一性原理",
+        "bounds": [
+          52,
+          311,
+          230,
+          565
+        ],
+        "size": [
+          178,
+          254
+        ],
+        "padding": [
+          31,
+          39,
+          23,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "伴读",
+        "bounds": [
+          83,
+          505,
+          143,
+          542
+        ],
+        "size": [
+          60,
+          37
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "第一性原理",
+        "bounds": [
+          272,
+          273,
+          788,
+          395
+        ],
+        "size": [
+          516,
+          122
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "伴读排版样书",
+        "bounds": [
+          272,
+          395,
+          788,
+          481
+        ],
+        "size": [
+          516,
+          86
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "已读约 8%",
+        "bounds": [
+          272,
+          527,
+          788,
+          606
+        ],
+        "size": [
+          516,
+          79
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "继续阅读",
+        "bounds": [
+          52,
+          653,
+          788,
+          779
+        ],
+        "size": [
+          736,
+          126
+        ],
+        "padding": [
+          36,
+          21,
+          36,
+          21
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "本书总览",
+        "bounds": [
+          52,
+          779,
+          788,
+          933
+        ],
+        "size": [
+          736,
+          154
+        ],
+        "padding": [
+          0,
+          47,
+          0,
+          15
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "朗读总览",
+        "bounds": [
+          52,
+          933,
+          788,
+          1059
+        ],
+        "size": [
+          736,
+          126
+        ],
+        "padding": [
+          239,
+          21,
+          239,
+          21
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "这份本地排版样书用于检查阅读界面的布局与间距。\n\n全书围绕提问、观察和验证展开，先分清事实与推测，再将理解放回日常生活。",
+        "bounds": [
+          52,
+          1059,
+          788,
+          1353
+        ],
+        "size": [
+          736,
+          558
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "总览",
+        "bounds": [
+          31,
+          1355,
+          290,
+          1554
+        ],
+        "size": [
+          259,
+          199
+        ],
+        "padding": [
+          0,
+          34,
+          0,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "讨论",
+        "bounds": [
+          290,
+          1355,
+          549,
+          1554
+        ],
+        "size": [
+          259,
+          199
+        ],
+        "padding": [
+          0,
+          34,
+          0,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "笔记",
+        "bounds": [
+          549,
+          1355,
+          809,
+          1554
+        ],
+        "size": [
+          260,
+          199
+        ],
+        "padding": [
+          0,
+          34,
+          0,
+          34
+        ]
+      }
+    ]
+  },
+  "reader": {
+    "density": 2.625,
+    "fontScale": 1.3,
+    "views": [
+      {
+        "type": "TextView",
+        "label": "当前章节",
+        "bounds": [
+          0,
+          0,
+          840,
+          252
+        ],
+        "size": [
+          840,
+          252
+        ],
+        "padding": [
+          84,
+          0,
+          84,
+          49
+        ]
+      },
+      {
+        "type": "ReaderView",
+        "label": "",
+        "bounds": [
+          0,
+          252,
+          840,
+          1544
+        ],
+        "size": [
+          840,
+          1292
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "2 \/ 18",
+        "bounds": [
+          0,
+          1544,
+          840,
+          1680
+        ],
+        "size": [
+          840,
+          136
+        ],
+        "padding": [
+          84,
+          0,
+          84,
+          26
+        ]
+      }
+    ]
+  },
+  "reader-controls": {
+    "density": 2.625,
+    "fontScale": 1.3,
+    "views": [
+      {
+        "type": "ReaderView",
+        "label": "",
+        "bounds": [
+          0,
+          252,
+          840,
+          1544
+        ],
+        "size": [
+          840,
+          1292
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "2 \/ 18",
+        "bounds": [
+          0,
+          1544,
+          840,
+          1680
+        ],
+        "size": [
+          840,
+          136
+        ],
+        "padding": [
+          84,
+          0,
+          84,
+          26
+        ]
+      },
+      {
+        "type": "LinearLayout",
+        "label": "",
+        "bounds": [
+          0,
+          0,
+          840,
+          168
+        ],
+        "size": [
+          840,
+          168
+        ],
+        "padding": [
+          21,
+          21,
+          21,
+          21
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "返回书架或对话",
+        "bounds": [
+          21,
+          21,
+          147,
+          147
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          29,
+          29,
+          29,
+          29
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "搜索全文",
+        "bounds": [
+          567,
+          21,
+          693,
+          147
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          29,
+          29,
+          29,
+          29
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "阅读工具",
+        "bounds": [
+          693,
+          21,
+          819,
+          147
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          29,
+          29,
+          29,
+          29
+        ]
+      },
+      {
+        "type": "LinearLayout",
+        "label": "",
+        "bounds": [
+          0,
+          1451,
+          840,
+          1680
+        ],
+        "size": [
+          840,
+          229
+        ],
+        "padding": [
+          31,
+          0,
+          31,
+          52
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "目录",
+        "bounds": [
+          31,
+          1482,
+          186,
+          1618
+        ],
+        "size": [
+          155,
+          136
+        ],
+        "padding": [
+          43,
+          34,
+          43,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "阅读进度",
+        "bounds": [
+          186,
+          1482,
+          341,
+          1618
+        ],
+        "size": [
+          155,
+          136
+        ],
+        "padding": [
+          43,
+          34,
+          43,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "切换夜间模式",
+        "bounds": [
+          341,
+          1482,
+          497,
+          1618
+        ],
+        "size": [
+          156,
+          136
+        ],
+        "padding": [
+          44,
+          34,
+          44,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "屏幕亮度",
+        "bounds": [
+          497,
+          1482,
+          653,
+          1618
+        ],
+        "size": [
+          156,
+          136
+        ],
+        "padding": [
+          44,
+          34,
+          44,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "阅读设置",
+        "bounds": [
+          653,
+          1482,
+          809,
+          1618
+        ],
+        "size": [
+          156,
+          136
+        ],
+        "padding": [
+          44,
+          34,
+          44,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "问伴读",
+        "bounds": [
+          453,
+          1256,
+          594,
+          1397
+        ],
+        "size": [
+          141,
+          141
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "朗读正文",
+        "bounds": [
+          636,
+          1256,
+          777,
+          1397
+        ],
+        "size": [
+          141,
+          141
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "reader-night-controls": {
+    "density": 2.625,
+    "fontScale": 1.3,
+    "views": [
+      {
+        "type": "ReaderView",
+        "label": "",
+        "bounds": [
+          0,
+          252,
+          840,
+          1544
+        ],
+        "size": [
+          840,
+          1292
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "2 \/ 18",
+        "bounds": [
+          0,
+          1544,
+          840,
+          1680
+        ],
+        "size": [
+          840,
+          136
+        ],
+        "padding": [
+          84,
+          0,
+          84,
+          26
+        ]
+      },
+      {
+        "type": "LinearLayout",
+        "label": "",
+        "bounds": [
+          0,
+          0,
+          840,
+          168
+        ],
+        "size": [
+          840,
+          168
+        ],
+        "padding": [
+          21,
+          21,
+          21,
+          21
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "返回书架或对话",
+        "bounds": [
+          21,
+          21,
+          147,
+          147
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          29,
+          29,
+          29,
+          29
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "搜索全文",
+        "bounds": [
+          567,
+          21,
+          693,
+          147
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          29,
+          29,
+          29,
+          29
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "阅读工具",
+        "bounds": [
+          693,
+          21,
+          819,
+          147
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          29,
+          29,
+          29,
+          29
+        ]
+      },
+      {
+        "type": "LinearLayout",
+        "label": "",
+        "bounds": [
+          0,
+          1451,
+          840,
+          1680
+        ],
+        "size": [
+          840,
+          229
+        ],
+        "padding": [
+          31,
+          0,
+          31,
+          52
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "目录",
+        "bounds": [
+          31,
+          1482,
+          186,
+          1618
+        ],
+        "size": [
+          155,
+          136
+        ],
+        "padding": [
+          43,
+          34,
+          43,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "阅读进度",
+        "bounds": [
+          186,
+          1482,
+          341,
+          1618
+        ],
+        "size": [
+          155,
+          136
+        ],
+        "padding": [
+          43,
+          34,
+          43,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "切换日间模式",
+        "bounds": [
+          341,
+          1482,
+          497,
+          1618
+        ],
+        "size": [
+          156,
+          136
+        ],
+        "padding": [
+          44,
+          34,
+          44,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "屏幕亮度",
+        "bounds": [
+          497,
+          1482,
+          653,
+          1618
+        ],
+        "size": [
+          156,
+          136
+        ],
+        "padding": [
+          44,
+          34,
+          44,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "阅读设置",
+        "bounds": [
+          653,
+          1482,
+          809,
+          1618
+        ],
+        "size": [
+          156,
+          136
+        ],
+        "padding": [
+          44,
+          34,
+          44,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "问伴读",
+        "bounds": [
+          453,
+          1256,
+          594,
+          1397
+        ],
+        "size": [
+          141,
+          141
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "朗读正文",
+        "bounds": [
+          636,
+          1256,
+          777,
+          1397
+        ],
+        "size": [
+          141,
+          141
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "reader-progress": {
+    "density": 2.625,
+    "fontScale": 1.3,
+    "views": [
+      {
+        "type": "ReaderView",
+        "label": "",
+        "bounds": [
+          0,
+          252,
+          840,
+          1544
+        ],
+        "size": [
+          840,
+          1292
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "2 \/ 18",
+        "bounds": [
+          0,
+          1544,
+          840,
+          1680
+        ],
+        "size": [
+          840,
+          136
+        ],
+        "padding": [
+          84,
+          0,
+          84,
+          26
+        ]
+      },
+      {
+        "type": "LinearLayout",
+        "label": "",
+        "bounds": [
+          0,
+          0,
+          840,
+          168
+        ],
+        "size": [
+          840,
+          168
+        ],
+        "padding": [
+          21,
+          21,
+          21,
+          21
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "返回书架或对话",
+        "bounds": [
+          21,
+          21,
+          147,
+          147
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          29,
+          29,
+          29,
+          29
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "搜索全文",
+        "bounds": [
+          567,
+          21,
+          693,
+          147
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          29,
+          29,
+          29,
+          29
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "阅读工具",
+        "bounds": [
+          693,
+          21,
+          819,
+          147
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          29,
+          29,
+          29,
+          29
+        ]
+      },
+      {
+        "type": "LinearLayout",
+        "label": "",
+        "bounds": [
+          0,
+          1168,
+          840,
+          1680
+        ],
+        "size": [
+          840,
+          512
+        ],
+        "padding": [
+          31,
+          0,
+          31,
+          52
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "上一页",
+        "bounds": [
+          41,
+          1199,
+          167,
+          1325
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          29,
+          29,
+          29,
+          29
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "2 \/ 18 页",
+        "bounds": [
+          167,
+          1219,
+          673,
+          1305
+        ],
+        "size": [
+          506,
+          86
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "下一页",
+        "bounds": [
+          673,
+          1199,
+          799,
+          1325
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          29,
+          29,
+          29,
+          29
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "目录",
+        "bounds": [
+          31,
+          1482,
+          186,
+          1618
+        ],
+        "size": [
+          155,
+          136
+        ],
+        "padding": [
+          43,
+          34,
+          43,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "阅读进度",
+        "bounds": [
+          186,
+          1482,
+          341,
+          1618
+        ],
+        "size": [
+          155,
+          136
+        ],
+        "padding": [
+          43,
+          34,
+          43,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "切换夜间模式",
+        "bounds": [
+          341,
+          1482,
+          497,
+          1618
+        ],
+        "size": [
+          156,
+          136
+        ],
+        "padding": [
+          44,
+          34,
+          44,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "屏幕亮度",
+        "bounds": [
+          497,
+          1482,
+          653,
+          1618
+        ],
+        "size": [
+          156,
+          136
+        ],
+        "padding": [
+          44,
+          34,
+          44,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "阅读设置",
+        "bounds": [
+          653,
+          1482,
+          809,
+          1618
+        ],
+        "size": [
+          156,
+          136
+        ],
+        "padding": [
+          44,
+          34,
+          44,
+          34
+        ]
+      }
+    ]
+  },
+  "reading-settings": {
+    "density": 2.625,
+    "fontScale": 1.3,
+    "views": [
+      {
+        "type": "TextView",
+        "label": "阅读设置",
+        "bounds": [
+          57,
+          69,
+          657,
+          191
+        ],
+        "size": [
+          600,
+          122
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "关闭阅读设置",
+        "bounds": [
+          657,
+          67,
+          783,
+          193
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          34,
+          34,
+          34,
+          34
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "把时光，留给阅读。",
+        "bounds": [
+          57,
+          193,
+          783,
+          358
+        ],
+        "size": [
+          726,
+          165
+        ],
+        "padding": [
+          0,
+          31,
+          0,
+          42
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "书页宋体",
+        "bounds": [
+          71,
+          365,
+          413,
+          491
+        ],
+        "size": [
+          342,
+          126
+        ],
+        "padding": [
+          7,
+          18,
+          7,
+          18
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "系统黑体",
+        "bounds": [
+          427,
+          365,
+          769,
+          491
+        ],
+        "size": [
+          342,
+          126
+        ],
+        "padding": [
+          7,
+          18,
+          7,
+          18
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "字号  20",
+        "bounds": [
+          57,
+          498,
+          783,
+          589
+        ],
+        "size": [
+          726,
+          91
+        ],
+        "padding": [
+          0,
+          31,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "行距与段距",
+        "bounds": [
+          57,
+          636,
+          783,
+          736
+        ],
+        "size": [
+          726,
+          100
+        ],
+        "padding": [
+          0,
+          31,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "紧凑",
+        "bounds": [
+          71,
+          743,
+          294,
+          869
+        ],
+        "size": [
+          223,
+          126
+        ],
+        "padding": [
+          7,
+          18,
+          7,
+          18
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "适中",
+        "bounds": [
+          308,
+          743,
+          531,
+          869
+        ],
+        "size": [
+          223,
+          126
+        ],
+        "padding": [
+          7,
+          18,
+          7,
+          18
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "宽松",
+        "bounds": [
+          545,
+          743,
+          769,
+          869
+        ],
+        "size": [
+          224,
+          126
+        ],
+        "padding": [
+          7,
+          18,
+          7,
+          18
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "页边留白",
+        "bounds": [
+          57,
+          876,
+          783,
+          976
+        ],
+        "size": [
+          726,
+          100
+        ],
+        "padding": [
+          0,
+          31,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "窄",
+        "bounds": [
+          71,
+          983,
+          294,
+          1109
+        ],
+        "size": [
+          223,
+          126
+        ],
+        "padding": [
+          7,
+          18,
+          7,
+          18
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "适中",
+        "bounds": [
+          308,
+          983,
+          531,
+          1109
+        ],
+        "size": [
+          223,
+          126
+        ],
+        "padding": [
+          7,
+          18,
+          7,
+          18
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "宽",
+        "bounds": [
+          545,
+          983,
+          769,
+          1109
+        ],
+        "size": [
+          224,
+          126
+        ],
+        "padding": [
+          7,
+          18,
+          7,
+          18
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "阅读背景",
+        "bounds": [
+          57,
+          1116,
+          783,
+          1118
+        ],
+        "size": [
+          726,
+          100
+        ],
+        "padding": [
+          0,
+          31,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "完成",
+        "bounds": [
+          580,
+          1129,
+          808,
+          1255
+        ],
+        "size": [
+          228,
+          126
+        ],
+        "padding": [
+          63,
+          26,
+          63,
+          26
+        ]
+      }
+    ]
+  },
+  "listening-idle": {
+    "density": 2.625,
+    "fontScale": 1.3,
+    "views": [
+      {
+        "type": "Button",
+        "label": "关闭朗读播放器",
+        "bounds": [
+          26,
+          78,
+          152,
+          204
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          31,
+          31,
+          31,
+          31
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "语音朗读",
+        "bounds": [
+          152,
+          92,
+          688,
+          191
+        ],
+        "size": [
+          536,
+          99
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "朗读选项",
+        "bounds": [
+          688,
+          78,
+          814,
+          204
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          31,
+          31,
+          31,
+          31
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "开始听一本书",
+        "bounds": [
+          63,
+          819,
+          777,
+          950
+        ],
+        "size": [
+          714,
+          131
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "在阅读页选择朗读正文",
+        "bounds": [
+          63,
+          960,
+          777,
+          1046
+        ],
+        "size": [
+          714,
+          86
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "语速 1.0×",
+        "bounds": [
+          63,
+          1109,
+          301,
+          1277
+        ],
+        "size": [
+          238,
+          168
+        ],
+        "padding": [
+          0,
+          20,
+          0,
+          20
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "",
+        "bounds": [
+          301,
+          1150,
+          539,
+          1236
+        ],
+        "size": [
+          238,
+          86
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "停止",
+        "bounds": [
+          539,
+          1109,
+          777,
+          1277
+        ],
+        "size": [
+          238,
+          168
+        ],
+        "padding": [
+          0,
+          20,
+          0,
+          20
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "",
+        "bounds": [
+          63,
+          1362,
+          777,
+          1444
+        ],
+        "size": [
+          714,
+          82
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "ImageButton",
+        "label": "上一段",
+        "bounds": [
+          100,
+          1533,
+          268,
+          1554
+        ],
+        "size": [
+          168,
+          168
+        ],
+        "padding": [
+          47,
+          47,
+          47,
+          47
+        ]
+      },
+      {
+        "type": "ImageButton",
+        "label": "继续朗读",
+        "bounds": [
+          320,
+          1517,
+          519,
+          1554
+        ],
+        "size": [
+          199,
+          199
+        ],
+        "padding": [
+          47,
+          47,
+          47,
+          47
+        ]
+      },
+      {
+        "type": "ImageButton",
+        "label": "下一段",
+        "bounds": [
+          571,
+          1533,
+          739,
+          1554
+        ],
+        "size": [
+          168,
+          168
+        ],
+        "padding": [
+          47,
+          47,
+          47,
+          47
+        ]
+      }
+    ]
+  },
+  "shelf-listening": {
+    "density": 2.625,
+    "fontScale": 1.3,
+    "views": [
+      {
+        "type": "EditText",
+        "label": "搜索书架",
+        "bounds": [
+          150,
+          105,
+          773,
+          240
+        ],
+        "size": [
+          623,
+          135
+        ],
+        "padding": [
+          26,
+          31,
+          0,
+          31
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "伴读",
+        "bounds": [
+          57,
+          276,
+          337,
+          412
+        ],
+        "size": [
+          280,
+          136
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "导入",
+        "bounds": [
+          337,
+          281,
+          573,
+          407
+        ],
+        "size": [
+          236,
+          126
+        ],
+        "padding": [
+          36,
+          21,
+          36,
+          21
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "管理",
+        "bounds": [
+          573,
+          281,
+          809,
+          407
+        ],
+        "size": [
+          236,
+          126
+        ],
+        "padding": [
+          36,
+          21,
+          36,
+          21
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "默认",
+        "bounds": [
+          36,
+          422,
+          228,
+          548
+        ],
+        "size": [
+          192,
+          126
+        ],
+        "padding": [
+          36,
+          21,
+          36,
+          21
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "更新",
+        "bounds": [
+          228,
+          422,
+          420,
+          548
+        ],
+        "size": [
+          192,
+          126
+        ],
+        "padding": [
+          36,
+          21,
+          36,
+          21
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "进度",
+        "bounds": [
+          420,
+          422,
+          612,
+          548
+        ],
+        "size": [
+          192,
+          126
+        ],
+        "padding": [
+          36,
+          21,
+          36,
+          21
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "书名",
+        "bounds": [
+          612,
+          422,
+          804,
+          548
+        ],
+        "size": [
+          192,
+          126
+        ],
+        "padding": [
+          36,
+          21,
+          36,
+          21
+        ]
+      },
+      {
+        "type": "BookCoverView",
+        "label": "学会提问，打开本书空间",
+        "bounds": [
+          57,
+          590,
+          391,
+          1070
+        ],
+        "size": [
+          334,
+          480
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "学会提问",
+        "bounds": [
+          57,
+          590,
+          391,
+          696
+        ],
+        "size": [
+          334,
+          106
+        ],
+        "padding": [
+          31,
+          39,
+          23,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "伴读",
+        "bounds": [
+          88,
+          1007,
+          148,
+          1044
+        ],
+        "size": [
+          60,
+          37
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "学会提问",
+        "bounds": [
+          57,
+          1070,
+          391,
+          1160
+        ],
+        "size": [
+          334,
+          90
+        ],
+        "padding": [
+          0,
+          26,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "BookCoverView",
+        "label": "第一性原理，打开本书空间",
+        "bounds": [
+          448,
+          590,
+          782,
+          1070
+        ],
+        "size": [
+          334,
+          480
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "第一性原理",
+        "bounds": [
+          448,
+          590,
+          782,
+          696
+        ],
+        "size": [
+          334,
+          106
+        ],
+        "padding": [
+          31,
+          39,
+          23,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "伴读",
+        "bounds": [
+          479,
+          1007,
+          539,
+          1044
+        ],
+        "size": [
+          60,
+          37
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "第一性原理",
+        "bounds": [
+          448,
+          1070,
+          782,
+          1160
+        ],
+        "size": [
+          334,
+          90
+        ],
+        "padding": [
+          0,
+          26,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "LinearLayout",
+        "label": "打开朗读播放器",
+        "bounds": [
+          47,
+          1204,
+          567,
+          1340
+        ],
+        "size": [
+          520,
+          136
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "第一性原理",
+        "bounds": [
+          193,
+          1206,
+          546,
+          1275
+        ],
+        "size": [
+          353,
+          69
+        ],
+        "padding": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "已暂停 · 3 \/ 24 段",
+        "bounds": [
+          193,
+          1275,
+          546,
+          1338
+        ],
+        "size": [
+          353,
+          63
+        ],
+        "padding": [
+          0,
+          7,
+          0,
+          0
+        ]
+      },
+      {
+        "type": "ImageButton",
+        "label": "继续朗读",
+        "bounds": [
+          567,
+          1209,
+          693,
+          1335
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          21,
+          21,
+          21,
+          21
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "停止朗读",
+        "bounds": [
+          693,
+          1209,
+          819,
+          1335
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          31,
+          31,
+          31,
+          31
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "书架",
+        "bounds": [
+          36,
+          1355,
+          292,
+          1554
+        ],
+        "size": [
+          256,
+          199
+        ],
+        "padding": [
+          0,
+          34,
+          0,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "听书",
+        "bounds": [
+          292,
+          1355,
+          548,
+          1554
+        ],
+        "size": [
+          256,
+          199
+        ],
+        "padding": [
+          0,
+          34,
+          0,
+          34
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "我",
+        "bounds": [
+          548,
+          1355,
+          804,
+          1554
+        ],
+        "size": [
+          256,
+          199
+        ],
+        "padding": [
+          0,
+          34,
+          0,
+          34
+        ]
+      }
+    ]
+  },
+  "listening-paused": {
+    "density": 2.625,
+    "fontScale": 1.3,
+    "views": [
+      {
+        "type": "Button",
+        "label": "关闭朗读播放器",
+        "bounds": [
+          26,
+          78,
+          152,
+          204
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          31,
+          31,
+          31,
+          31
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "语音朗读",
+        "bounds": [
+          152,
+          92,
+          688,
+          191
+        ],
+        "size": [
+          536,
+          99
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "朗读选项",
+        "bounds": [
+          688,
+          78,
+          814,
+          204
+        ],
+        "size": [
+          126,
+          126
+        ],
+        "padding": [
+          31,
+          31,
+          31,
+          31
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "引言 为什么需要重新提问",
+        "bounds": [
+          63,
+          819,
+          777,
+          1069
+        ],
+        "size": [
+          714,
+          250
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "第一性原理 · 伴读排版样书",
+        "bounds": [
+          63,
+          1079,
+          777,
+          1165
+        ],
+        "size": [
+          714,
+          86
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "语速 1.0×",
+        "bounds": [
+          63,
+          1228,
+          301,
+          1396
+        ],
+        "size": [
+          238,
+          168
+        ],
+        "padding": [
+          0,
+          20,
+          0,
+          20
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "已暂停",
+        "bounds": [
+          301,
+          1269,
+          539,
+          1355
+        ],
+        "size": [
+          238,
+          86
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      },
+      {
+        "type": "Button",
+        "label": "停止",
+        "bounds": [
+          539,
+          1228,
+          777,
+          1396
+        ],
+        "size": [
+          238,
+          168
+        ],
+        "padding": [
+          0,
+          20,
+          0,
+          20
+        ]
+      },
+      {
+        "type": "TextView",
+        "label": "3 \/ 24 段",
+        "bounds": [
+          63,
+          1481,
+          777,
+          1554
+        ],
+        "size": [
+          714,
+          82
+        ],
+        "padding": [
+          0,
+          13,
+          0,
+          13
+        ]
+      }
+    ]
+  }
+}

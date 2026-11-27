@@ -1,0 +1,8 @@
+
+cn.aibandu.ProductUiTest:..
+Test results for InstrumentationTestRunner=..
+Time: 7.455
+
+OK (2 tests)
+
+

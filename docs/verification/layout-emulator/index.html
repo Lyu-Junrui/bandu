@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>伴读 · 布局截图对照</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f2f3f5;
+      --surface: #fff;
+      --ink: #232831;
+      --muted: #636b77;
+      --line: #e2e6eb;
+      --accent: #236ea9;
+      --tint: #eaf0f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--ink);
+      font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+    }
+    main { max-width: 1080px; margin: 0 auto; padding: 32px 24px 48px; }
+    header { margin-bottom: 24px; }
+    h1 { margin: 0 0 6px; font-size: 23px; font-weight: 600; letter-spacing: -.02em; }
+    .context { margin: 0; color: var(--muted); font-size: 13px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+      margin-bottom: 20px;
+    }
+    .modes { display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: #e9ecf0; }
+    button, select { font: inherit; }
+    button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 12px;
+      padding: 8px 16px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+    }
+    button:hover { color: var(--ink); background: #dde3eb; }
+    button[aria-pressed="true"] { color: var(--accent); background: var(--surface); box-shadow: 0 1px 3px #26374c0a; }
+    button:disabled { opacity: .4; cursor: default; background: transparent; }
+    .page-picker { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 250px; }
+    .page-picker label { color: var(--muted); font-size: 14px; }
+    select {
+      flex: 1;
+      min-width: 0;
+      min-height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 8px 32px 8px 14px;
+      color: var(--ink);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .page-buttons { display: flex; gap: 4px; }
+    .page-buttons button { padding-inline: 10px; font-size: 13px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .screen-meta { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+    .comparison { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .comparison.single { grid-template-columns: minmax(0, 1fr); max-width: 440px; margin-inline: auto; }
+    figure { margin: 0; min-width: 0; }
+    figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; font-size: 14px; }
+    figcaption strong { font-weight: 600; }
+    .original { color: var(--accent); font-size: 12px; text-underline-offset: 3px; }
+    .original:hover { text-decoration-thickness: 2px; }
+    .image-well { padding: 16px; border: 1px solid var(--line); border-radius: 20px; background: #fafbfc; }
+    .screen { display: block; width: 100%; height: auto; margin-inline: auto; max-width: 390px; border: 1px solid #dce1e7; border-radius: 8px; }
+    .single .screen { max-width: 100%; }
+    .missing { margin: 0; padding: 30px 8px; color: var(--muted); text-align: center; }
+    footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+    footer p { margin: 0; color: var(--muted); font-size: 12px; }
+    noscript p { padding: 16px; background: var(--surface); border-radius: 14px; }
+    @media (max-width: 700px) {
+      main { padding: 22px 16px 32px; }
+      h1 { font-size: 21px; }
+      .toolbar { align-items: stretch; gap: 12px; }
+      .modes { width: 100%; }
+      .modes button { flex: 1; }
+      .page-picker { flex-basis: 100%; }
+      .page-buttons { margin-left: auto; }
+      .comparison { grid-template-columns: minmax(0, 1fr); gap: 22px; max-width: 440px; margin-inline: auto; }
+      .image-well { padding: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>伴读 · 布局截图对照</h1>
+      <p class="context">2026年11月15日 · Android 模拟器原生截图</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="modes" role="group" aria-label="查看方式">
+        <button id="compare-mode" type="button" aria-pressed="true">前后对照</button>
+        <button id="small-mode" type="button" aria-pressed="false">小屏大字</button>
+      </div>
+      <div class="page-picker">
+        <label for="page">页面</label>
+        <select id="page" aria-controls="screens"></select>
+      </div>
+      <div class="page-buttons" role="group" aria-label="切换页面">
+        <button id="previous" type="button">上一页</button>
+        <button id="next" type="button">下一页</button>
+      </div>
+    </div>
+
+    <p id="screen-meta" class="screen-meta"></p>
+    <section id="screens" class="comparison" aria-label="页面截图"></section>
+
+    <noscript>
+      <p>请启用 JavaScript 切换截图，也可直接打开 <a href="visual-layout/final35-settings.png">优化后的设置页</a>。</p>
+    </noscript>
+
+    <footer>
+      <p>页面使用本地排版样书。听书暂停画面使用测试注入的展示状态，未调用真实 TTS。</p>
+    </footer>
+  </main>
+
+  <script>
+    const commonPages = [
+      { id: "shelf", label: "书架" },
+      { id: "profile", label: "我" },
+      { id: "settings", label: "设置" },
+      { id: "book-space", label: "本书总览" },
+      { id: "reader-controls", label: "阅读工具" },
+      { id: "reading-settings", label: "阅读外观" },
+      { id: "listening-paused", label: "听书" },
+      { id: "shelf-listening", label: "书架播放条" }
+    ];
+    const smallPages = [
+      ...commonPages,
+      { id: "book-options", label: "书籍管理面板" },
+      { id: "reader-night-controls", label: "夜间阅读工具" },
+      { id: "reading-settings-bottom", label: "阅读外观 · 滚动后" },
+      { id: "listening-controls", label: "听书播放控制 · 滚动后" },
+      { id: "listening-text", label: "听书原文 · 滚动后" }
+    ];
+    const pagePicker = document.getElementById("page");
+    const screens = document.getElementById("screens");
+    const compareButton = document.getElementById("compare-mode");
+    const smallButton = document.getElementById("small-mode");
+    const previousButton = document.getElementById("previous");
+    const nextButton = document.getElementById("next");
+    const metadata = document.getElementById("screen-meta");
+    let mode = "compare";
+
+    function currentPages() {
+      return mode === "compare" ? commonPages : smallPages;
+    }
+
+    function makeFigure(prefix, heading, page) {
+      const file = `visual-layout/${prefix}-${page.id}.png`;
+      const figure = document.createElement("figure");
+      const caption = document.createElement("figcaption");
+      const title = document.createElement("strong");
+      title.textContent = heading;
+      const link = document.createElement("a");
+      link.className = "original";
+      link.href = file;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "打开原图";
+      link.setAttribute("aria-label", `${page.label}，${heading}，打开原图`);
+      caption.append(title, link);
+      const well = document.createElement("div");
+      well.className = "image-well";
+      const image = document.createElement("img");
+      image.className = "screen";
+      image.alt = `${page.label}，${heading}，Android 模拟器截图`;
+      image.src = file;
+      image.addEventListener("error", () => {
+        const message = document.createElement("p");
+        message.className = "missing";
+        message.textContent = "此页截图待补齐";
+        well.replaceChildren(message);
+      }, { once: true });
+      well.append(image);
+      figure.append(caption, well);
+      return figure;
+    }
+
+    function render() {
+      const pages = currentPages();
+      const index = pages.findIndex(page => page.id === pagePicker.value);
+      const page = pages[index];
+      screens.replaceChildren();
+      screens.classList.toggle("single", mode === "small");
+      if (mode === "compare") {
+        metadata.textContent = `${page.label} · Android 15 · 1080 × 2400 · 100% 字体`;
+        screens.append(
+          makeFigure("before35", "优化前 · 0.17.2", page),
+          makeFigure("final35", "优化后 · 0.17.3", page)
+        );
+      } else {
+        metadata.textContent = `${page.label} · Android 10 · 320dp 宽 · 130% 字体`;
+        screens.append(makeFigure("final-small29", "优化后 · 0.17.3", page));
+      }
+      previousButton.disabled = index === 0;
+      nextButton.disabled = index === pages.length - 1;
+    }
+
+    function setMode(nextMode) {
+      const selectedPage = pagePicker.value || "settings";
+      mode = nextMode;
+      compareButton.setAttribute("aria-pressed", String(mode === "compare"));
+      smallButton.setAttribute("aria-pressed", String(mode === "small"));
+      pagePicker.replaceChildren(...currentPages().map(page => {
+        const option = document.createElement("option");
+        option.value = page.id;
+        option.textContent = page.label;
+        return option;
+      }));
+      pagePicker.value = currentPages().some(page => page.id === selectedPage) ? selectedPage : "settings";
+      render();
+    }
+
+    compareButton.addEventListener("click", () => setMode("compare"));
+    smallButton.addEventListener("click", () => setMode("small"));
+    pagePicker.addEventListener("change", render);
+    previousButton.addEventListener("click", () => {
+      pagePicker.selectedIndex -= 1;
+      render();
+    });
+    nextButton.addEventListener("click", () => {
+      pagePicker.selectedIndex += 1;
+      render();
+    });
+    setMode("compare");
+  </script>
+</body>
+</html>

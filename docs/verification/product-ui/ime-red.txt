@@ -1,0 +1,24 @@
+
+cn.aibandu.ProductUiTest:
+Failure in testDirectoryRemainsUsableWithKeyboardInFullscreenReading:
+junit.framework.AssertionFailedError: Directory footer must stay tappable above the keyboard: footer=Rect(56, 1758 - 1024, 1884) height=126 keyboard=Rect(0, 1145 - 1080, 2020)
+	at cn.aibandu.ProductUiTest.testDirectoryRemainsUsableWithKeyboardInFullscreenReading$lambda$0(ProductUiTest.kt:120)
+	at cn.aibandu.ProductUiTest.$r8$lambda$WagiMGLGafIHQOQ3Axfpa17_ung(Unknown Source:0)
+	at cn.aibandu.ProductUiTest$$ExternalSyntheticLambda36.invoke(D8$$SyntheticClass:0)
+	at cn.aibandu.ProductUiTest.fixture(ProductUiTest.kt:30)
+	at cn.aibandu.ProductUiTest.testDirectoryRemainsUsableWithKeyboardInFullscreenReading(ProductUiTest.kt:100)
+	at android.test.InstrumentationTestCase.runMethod(InstrumentationTestCase.java:220)
+	at android.test.InstrumentationTestCase.runTest(InstrumentationTestCase.java:205)
+	at android.test.ActivityInstrumentationTestCase2.runTest(ActivityInstrumentationTestCase2.java:192)
+	at android.test.AndroidTestRunner.runTest(AndroidTestRunner.java:195)
+	at android.test.AndroidTestRunner.runTest(AndroidTestRunner.java:181)
+	at android.test.InstrumentationTestRunner.onStart(InstrumentationTestRunner.java:564)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2189)
+
+Test results for InstrumentationTestRunner=.F
+Time: 5.004
+
+FAILURES!!!
+Tests run: 1,  Failures: 1,  Errors: 0
+
+

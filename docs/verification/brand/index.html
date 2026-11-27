@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>伴读 0.11.2 品牌截图</title>
+<style>
+  :root { --bg:#F7F8F5; --ink:#1F2A24; --muted:#6B7770; --green:#28634F; --line:#E2E6DF; --card:#FFFFFF; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:40px 24px 64px; background:var(--bg); color:var(--ink);
+         font:16px/1.7 -apple-system,"Segoe UI","Noto Sans CJK SC","Microsoft YaHei",sans-serif; }
+  main { max-width:1080px; margin:0 auto; }
+  h1 { margin:0 0 6px; font-size:26px; letter-spacing:.02em; }
+  p.lead { margin:0 0 28px; color:var(--muted); font-size:15px; }
+  h2 { margin:36px 0 14px; font-size:17px; padding-bottom:10px; border-bottom:1px solid var(--line); }
+  .strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+  figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  figure img { width:100%; border-radius:10px; display:block; background:var(--bg); }
+  figcaption { margin-top:10px; color:var(--muted); font-size:13.5px; }
+  .marks { display:flex; gap:22px; align-items:center; flex-wrap:wrap; background:var(--card);
+           border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .marks img { border-radius:12px; }
+  .marks small { display:block; margin-top:8px; color:var(--muted); font-size:12.5px; text-align:center; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  th,td { text-align:left; padding:11px 14px; border-bottom:1px solid var(--line); font-size:14.5px; }
+  th { width:34%; color:var(--muted); font-weight:600; background:#FBFCFA; }
+  tr:last-child td, tr:last-child th { border-bottom:none; }
+  code { background:#EEF2EC; padding:1px 6px; border-radius:5px; font-size:13.5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>伴读 0.11.2 · 新图标与启动页</h1>
+  <p class="lead">换用新图标，应用名改为「伴读」，启动页读作「伴读 · 让每一次阅读，都有回声。」。以下为模拟器实拍。</p>
+
+  <h2>图标资源</h2>
+  <div class="marks">
+    <div><img src="../../app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="120" alt="旧版图标"><small>ic_launcher 192（圆角外透明）</small></div>
+    <div><img src="../../app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png" width="120" alt="自适应前景"><small>foreground 432（满幅，供裁切）</small></div>
+    <div><img src="../../app/src/main/res/mipmap-xxxhdpi/ic_launcher_monochrome.png" width="120" style="background:#28634F" alt="主题图标剪影"><small>monochrome 432（主题图标）</small></div>
+    <div><img src="../../app/src/main/res/drawable-nodpi/logo_mark.png" width="96" alt="启动页 mark"><small>logo_mark 384（启动页）</small></div>
+  </div>
+
+  <h2>应用抽屉 · 启动页 · 书架</h2>
+  <div class="strip">
+    <figure><img src="shots/launcher.png" alt="应用抽屉里的伴读图标"><figcaption>桌面名称与图标：整块深绿圆角方块，图案居中</figcaption></figure>
+    <figure><img src="shots/splash.png" alt="启动页"><figcaption>启动页：伴读 · 让每一次阅读，都有回声。</figcaption></figure>
+    <figure><img src="shots/shelf.png" alt="书架"><figcaption>书架标题与封面品牌字样同步为「伴读」</figcaption></figure>
+  </div>
+
+  <h2>关键数据</h2>
+  <table>
+    <tr><th>版本</th><td>versionCode 24 / versionName 0.11.2，包名 <code>cn.aibandu</code> 未变，覆盖安装保留数据</td></tr>
+    <tr><th>品牌绿</th><td><code>#018350</code>，取自原图填充色，同时作为自适应图标背景</td></tr>
+    <tr><th>裁切</th><td>1254×1254 → 995×995（偏移 129,135），边界泛洪去底 + 外扩 2px 收边</td></tr>
+    <tr><th>前景比例</th><td>图案占画布 56%（safe zone 61%），由 <code>MARK_SCALE = 0.75</code> 内缩，避免顶框被裁</td></tr>
+    <tr><th>测试</th><td>JVM 85 项、设备 68 项通过；lint 0 error / 17 warning</td></tr>
+    <tr><th>产物</th><td><code>dist/伴读-0.11.2-debug.apk</code>，校验值 <code>dist/SHA256-0.11.2.txt</code></td></tr>
+  </table>
+</main>
+</body>
+</html>

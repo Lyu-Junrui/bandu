@@ -1,0 +1,40 @@
+# Android / Gradle generated files
+.gradle/
+.kotlin/
+**/build/
+local.properties
+*.log
+*.hprof
+
+# Local tooling, experiments and agent state
+.tooling/
+work/
+.superpowers/
+.workbuddy/
+.impeccable/
+.idea/
+*.iml
+layout-upgrade-*.txt
+premium-audit.json
+
+# Credentials and signing material
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.pem
+*.key
+
+# Keep only the current distributable
+/dist/*.apk
+!/dist/伴读-0.19.2-debug.apk
+/dist/SHA256*.txt
+!/dist/SHA256-0.19.2.txt
+
+# Large promotional media remain local
+/dist/promo*/
+
+# OS files
+.DS_Store
+Thumbs.db

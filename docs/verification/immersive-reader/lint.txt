@@ -1,0 +1,111 @@
+C:\Users\xingchen\Desktop\AI伴读\gradle\wrapper\gradle-wrapper.properties:3: Warning: A newer version of Gradle than 8.14.3 is available: 8.14.6 [AndroidGradlePluginVersion]
+distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.3-bin.zip
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AndroidGradlePluginVersion":
+   This detector looks for usage of the Android Gradle Plugin where the
+   version you are using is not the current stable release. Using older
+   versions is fine, and there are cases where you deliberately want to stick
+   with an older version. However, you may simply not be aware that a more
+   recent version is available, and that is what this lint check helps find.
+
+C:\Users\xingchen\Desktop\AI伴读\app\build.gradle.kts:20: Warning: A newer version of org.jsoup:jsoup than 1.18.3 is available: 1.23.2 [NewerVersionAvailable]
+    implementation("org.jsoup:jsoup:1.18.3")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\xingchen\Desktop\AI伴读\app\build.gradle.kts:22: Warning: A newer version of org.json:json than 20240303 is available: 20260814 [NewerVersionAvailable]
+    testImplementation("org.json:json:20240303")
+                       ~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "NewerVersionAvailable":
+   This detector checks with a central repository to see if there are newer
+   versions available for the dependencies used by this project. This is
+   similar to the GradleDependency check, which checks for newer versions
+   available in the Android SDK tools and libraries, but this works with any
+   MavenCentral dependency, and connects to the library every time, which
+   makes it more flexible but also much slower.
+
+C:\Users\xingchen\Desktop\AI伴读\app\src\main\java\cn\aibandu\Store.kt:81: Warning: Do not place Android context classes in static fields (static reference to Store which has field context pointing to Context); this is a memory leak [StaticFieldLeak]
+        @Volatile private var instance: Store? = null
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "StaticFieldLeak":
+   A static field will leak contexts.
+
+   Non-static inner classes have an implicit reference to their outer class.
+   If that outer class is for example a Fragment or Activity, then this
+   reference means that the long-running handler/loader/task will hold a
+   reference to the activity which prevents it from getting garbage
+   collected.
+
+   Similarly, direct field references to activities and fragments from these
+   longer running instances can cause leaks.
+
+   ViewModel classes should never point to Views or non-application Contexts.
+
+C:\Users\xingchen\Desktop\AI伴读\app\src\main\java\cn\aibandu\BookCoverView.kt:18: Warning: Custom view BookCoverView is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+class BookCoverView(context: Context,book: JSONObject,file: File,onClick: ()->Unit): FrameLayout(context) {
+      ~~~~~~~~~~~~~
+C:\Users\xingchen\Desktop\AI伴读\app\src\main\java\cn\aibandu\ReaderChrome.kt:12: Warning: Custom view ReaderChrome is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+class ReaderChrome(
+      ~~~~~~~~~~~~
+C:\Users\xingchen\Desktop\AI伴读\app\src\main\java\cn\aibandu\ReaderView.kt:14: Warning: Custom view ReaderView is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+class ReaderView(val activity: Activity, val book: JSONObject, val onPage: (JSONObject)->Unit): WebView(activity) {
+      ~~~~~~~~~~
+
+   Explanation for issues of type "ViewConstructor":
+   Some layout tools (such as the Android layout editor) need to find a
+   constructor with one of the following signatures:
+   * View(Context context)
+   * View(Context context, AttributeSet attrs)
+   * View(Context context, AttributeSet attrs, int defStyle)
+
+   If your custom view needs to perform initialization which does not apply
+   when used in a layout editor, you can surround the given code with a check
+   to see if View#isInEditMode() is false, since that method will return false
+   at runtime but true within a user interface editor.
+
+C:\Users\xingchen\Desktop\AI伴读\app\src\main\java\cn\aibandu\BookCoverView.kt:34: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            addView(TextView(context).apply{text="AI伴读";textSize=8f;letterSpacing=.12f;setTextColor(0xCCFFFFFF.toInt())},LayoutParams(-2,-2,Gravity.BOTTOM or Gravity.START).apply{setMargins(ui.dp(12),0,0,ui.dp(10))})
+                                                  ~~~~
+C:\Users\xingchen\Desktop\AI伴读\app\src\main\java\cn\aibandu\ReaderChrome.kt:50: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            override fun onProgressChanged(bar:SeekBar?,value:Int,fromUser:Boolean){if(fromUser)progressLabel.text="跳至 ${value/10}%"}
+                                                                                                                   ~~~~~~~~~~~~~~~~~
+C:\Users\xingchen\Desktop\AI伴读\app\src\main\java\cn\aibandu\ReaderChrome.kt:80: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        position.text="$percent%  ·  ${page+1} / $pages"
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\xingchen\Desktop\AI伴读\app\src\main\java\cn\aibandu\ReaderChrome.kt:80: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        position.text="$percent%  ·  ${page+1} / $pages"
+                                       ~~~~~~
+C:\Users\xingchen\Desktop\AI伴读\app\src\main\java\cn\aibandu\ReaderChrome.kt:82: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        progressLabel.text="${page+1} / $pages 页"
+                           ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\xingchen\Desktop\AI伴读\app\src\main\java\cn\aibandu\ReaderChrome.kt:82: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        progressLabel.text="${page+1} / $pages 页"
+                              ~~~~~~
+C:\Users\xingchen\Desktop\AI伴读\app\src\main\java\cn\aibandu\ReadingSettingsDialog.kt:37: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            override fun onProgressChanged(bar:SeekBar?,position:Int,fromUser:Boolean){if(description=="阅读字号，14到34"){fontLabel.text="字号  ${position+14}";sample.textSize=(position+14).toFloat()}}
+                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~
+C:\Users\xingchen\Desktop\AI伴读\app\src\main\java\cn\aibandu\ReadingSettingsDialog.kt:37: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            override fun onProgressChanged(bar:SeekBar?,position:Int,fromUser:Boolean){if(description=="阅读字号，14到34"){fontLabel.text="字号  ${position+14}";sample.textSize=(position+14).toFloat()}}
+                                                                                                                                           ~~~~~~~~~~~
+C:\Users\xingchen\Desktop\AI伴读\app\src\main\java\cn\aibandu\ReadingSettingsDialog.kt:79: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        fontLabel.text="字号  ${font.progress+14}";sample.textSize=(font.progress+14).toFloat();sample.typeface=if(value.fontFamily=="serif")serif else Typeface.create("sans-serif",Typeface.NORMAL)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\xingchen\Desktop\AI伴读\app\src\main\java\cn\aibandu\ReadingSettingsDialog.kt:79: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        fontLabel.text="字号  ${font.progress+14}";sample.textSize=(font.progress+14).toFloat();sample.typeface=if(value.fontFamily=="serif")serif else Typeface.create("sans-serif",Typeface.NORMAL)
+                              ~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+0 errors, 17 warnings

@@ -1,0 +1,40 @@
+
+cn.aibandu.ReaderTest:
+Failure in testAndroidNullFramesAndOptionalActions:
+junit.framework.ComparisonFailure: expected:<[]正文> but was:<[null]正文>
+	at cn.aibandu.ReaderTest.testAndroidNullFramesAndOptionalActions(ReaderTest.kt:186)
+	at android.test.InstrumentationTestCase.runMethod(InstrumentationTestCase.java:220)
+	at android.test.InstrumentationTestCase.runTest(InstrumentationTestCase.java:205)
+	at android.test.ActivityInstrumentationTestCase2.runTest(ActivityInstrumentationTestCase2.java:192)
+	at android.test.AndroidTestRunner.runTest(AndroidTestRunner.java:195)
+	at android.test.AndroidTestRunner.runTest(AndroidTestRunner.java:181)
+	at android.test.InstrumentationTestRunner.onStart(InstrumentationTestRunner.java:564)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2189)
+
+Failure in testWholeBookReplyIncludesActualTextBeforeAnalysis:
+junit.framework.AssertionFailedError: Whole book must send actual EPUB text
+	at cn.aibandu.ReaderTest.testWholeBookReplyIncludesActualTextBeforeAnalysis$lambda$1$0(ReaderTest.kt:197)
+	at cn.aibandu.ReaderTest.$r8$lambda$5uBR1BCIbRqBdmvLcIBjLKMIULE(Unknown Source:0)
+	at cn.aibandu.ReaderTest$$ExternalSyntheticLambda36.invoke(D8$$SyntheticClass:0)
+	at cn.aibandu.AiEngine.complete(AiEngine.kt:20)
+	at cn.aibandu.AiEngine.reply(AiEngine.kt:111)
+	at cn.aibandu.ReaderTest.testWholeBookReplyIncludesActualTextBeforeAnalysis$lambda$1(ReaderTest.kt:203)
+	at cn.aibandu.ReaderTest.$r8$lambda$l_EdVwTD6eoV-gNPwuq11HumabQ(Unknown Source:0)
+	at cn.aibandu.ReaderTest$$ExternalSyntheticLambda43.invoke(D8$$SyntheticClass:0)
+	at cn.aibandu.ReaderTest.fixtureConfig(ReaderTest.kt:140)
+	at cn.aibandu.ReaderTest.testWholeBookReplyIncludesActualTextBeforeAnalysis(ReaderTest.kt:194)
+	at android.test.InstrumentationTestCase.runMethod(InstrumentationTestCase.java:220)
+	at android.test.InstrumentationTestCase.runTest(InstrumentationTestCase.java:205)
+	at android.test.ActivityInstrumentationTestCase2.runTest(ActivityInstrumentationTestCase2.java:192)
+	at android.test.AndroidTestRunner.runTest(AndroidTestRunner.java:195)
+	at android.test.AndroidTestRunner.runTest(AndroidTestRunner.java:181)
+	at android.test.InstrumentationTestRunner.onStart(InstrumentationTestRunner.java:564)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2189)
+
+Test results for InstrumentationTestRunner=.F.F
+Time: 0.306
+
+FAILURES!!!
+Tests run: 2,  Failures: 2,  Errors: 0
+
+

@@ -1,0 +1,9 @@
+
+cn.aibandu.ReaderTest:...................
+cn.aibandu.UiTest:........
+Test results for InstrumentationTestRunner=...........................
+Time: 47.307
+
+OK (27 tests)
+
+

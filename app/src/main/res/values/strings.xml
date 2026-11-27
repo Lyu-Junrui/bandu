@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">伴读</string>
+    <string name="brand_tagline">让每一次阅读，都有回声</string>
+    <string name="speech_rate">语速 %1$s</string>
+    <string name="note_metadata">%1$s  |  %2$d 字</string>
+    <string name="note_character_count">%1$d 字</string>
+</resources>
